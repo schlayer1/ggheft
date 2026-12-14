@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="de" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digitales Arbeitsheft: Das Grundgesetz – Klasse 8 Thüringen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 500: '#4f46e5', 600: '#4338ca', 700: '#3730a3' },
+            amberBrand: { 50: '#fffbeb', 100: '#fef3c7', 500: '#f59e0b', 600: '#d97706' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    textarea.auto-expand { resize: none; overflow-y: hidden; min-height: 4.5rem; }
+    @media print {
+      body { background: white !important; color: black !important; font-size: 11pt; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .page-break { page-break-before: always; }
+      textarea, textarea.auto-expand { 
+        height: auto !important; min-height: auto !important; overflow: visible !important; 
+        border: 1px solid #999 !important; background: transparent !important; color: black !important; 
+        display: block !important; width: 100% !important; white-space: pre-wrap !important; 
+      }
+      input[type="text"], select { border: 1px solid #999 !important; background: transparent !important; color: black !important; }
+    }
+    .print-only { display: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 3px; }
+    .touch-target { min-height: 38px; min-width: 38px; }
+  </style>
+</head>
+<body class="h-full bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ==================== HEADER BAR (CLEAN & NON-OVERLAPPING) ==================== -->
+  <header class="no-print bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 px-3 sm:px-4 py-2 shrink-0">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      
+      <!-- Left: Sidebar Toggle & Brand Title -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btnToggleSidebar" class="md:hidden p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 touch-target flex items-center justify-center shrink-0" aria-label="Menü öffnen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-brand-700 text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
+          GG
+        </div>
+
+        <div class="min-w-0">
+          <h1 class="font-bold text-xs sm:text-sm md:text-base leading-tight truncate text-slate-900 dark:text-white">
+            Das Grundgesetz <span class="hidden lg:inline text-xs font-normal text-slate-500">| Klasse 8 Thüringen</span>
+          </h1>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate" id="headerStudentName">
+            <i>Nicht eingetragen</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Action Toolbar -->
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <span id="cloudSyncBadge" class="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700" title="Cloud-Synchronisation">
+          ☁️ Lokal
+        </span>
+
+        <button onclick="openStudentLoginModal('login')" id="btnStudentLogin" class="px-2.5 py-1.5 text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white rounded-lg flex items-center gap-1 shadow-sm touch-target">
+          <span>🔑</span>
+          <span id="btnStudentLoginLabel">Login</span>
+        </button>
+
+        <button onclick="logoutStudent()" id="btnStudentLogout" class="hidden px-2 py-1.5 text-xs font-semibold bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 rounded-lg items-center gap-1 border border-rose-200 dark:border-rose-800 touch-target" title="Abmelden (für geteilte iPads)">
+          <span>🚪</span>
+          <span class="hidden lg:inline">Abmelden</span>
+        </button>
+
+        <button onclick="openUnlockModal()" class="hidden sm:flex px-2 py-1.5 text-xs font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 rounded-lg items-center gap-1 border border-indigo-200 dark:border-indigo-800 touch-target">
+          <span>🔓</span>
+          <span class="hidden xl:inline">Kapitel-Code</span>
+        </button>
+
+        <button onclick="openModal('backupModal')" class="p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg flex items-center gap-1 border border-slate-200 dark:border-slate-700 touch-target" title="Backup">
+          <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+          <span class="hidden xl:inline">Backup</span>
+        </button>
+
+        <button onclick="prepareAndPrint()" class="hidden sm:flex p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg items-center gap-1 border border-slate-200 dark:border-slate-700 touch-target" title="PDF / Druck">
+          <svg class="w-4 h-4 text-slate-600 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="hidden md:inline">PDF</span>
+        </button>
+
+        <button onclick="openModal('teacherModal')" id="btnTeacherMode" class="px-2 py-1.5 text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 hover:bg-amber-200 rounded-lg flex items-center gap-1 border border-amber-300 dark:border-amber-800 touch-target">
+          <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span class="hidden sm:inline" id="teacherBtnLabel">Lehrer</span>
+        </button>
+
+        <button onclick="toggleDarkMode()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 touch-target text-slate-600 dark:text-slate-300">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT & SIDEBAR ==================== -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="sidebar" class="no-print w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed md:static inset-y-0 left-0 z-50 md:z-10 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-in-out shadow-2xl md:shadow-none">
+      
+      <!-- Student Profile Card in Sidebar -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 shrink-0 space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Dein Profil</label>
+          <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-slate-600 p-1 text-lg font-bold">&times;</button>
+        </div>
+
+        <div id="sidebarCodeBadge" class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[10px] text-amber-800 dark:text-amber-300 uppercase tracking-wider block font-semibold">🔑 Dein Kürzel:</span>
+            <span id="displayStudentCode" class="font-mono font-extrabold text-sm text-amber-900 dark:text-amber-200">Nicht angemeldet</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="copyStudentCode()" id="btnCopyOwnCode" class="hidden px-2 py-1 bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-700 hover:bg-amber-100 rounded text-[11px] font-medium">
+              Kopieren 📋
+            </button>
+            <button onclick="openStudentLoginModal('register')" id="btnQuickRegister" class="px-2 py-1 bg-brand-600 hover:bg-brand-700 text-white rounded text-[11px] font-bold">
+              Anmelden
+            </button>
+          </div>
+        </div>
+
+        <div id="sidebarStudentScoreBox" class="hidden p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs flex items-center justify-between">
+          <span class="font-semibold text-emerald-900 dark:text-emerald-200">⭐ Punkte (Lehrkraft)</span>
+          <span id="sidebarStudentScoreValue" class="font-mono font-extrabold text-emerald-700 dark:text-emerald-300">0 / 0</span>
+        </div>
+        
+        <div class="space-y-1.5 pt-1">
+          <div class="grid grid-cols-2 gap-1.5">
+            <input type="text" id="inputStudentFirstName" placeholder="Vorname..." class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" onchange="saveUserData()">
+            <input type="text" id="inputStudentLastName" placeholder="Nachname..." class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" onchange="saveUserData()">
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <select id="selectStudentClass" class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none font-medium" onchange="saveUserData()">
+              <option value="">-- Klasse --</option>
+              <option value="8a">Klasse 8a</option>
+              <option value="8b">Klasse 8b</option>
+              <option value="8c">Klasse 8c</option>
+            </select>
+
+            <select id="selectSchoolYear" class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none font-medium" onchange="saveUserData()">
+              <option value="2026/2027">2026/2027</option>
+              <option value="2027/2028">2027/2028</option>
+              <option value="2028/2029">2028/2029</option>
+              <option value="2029/2030">2029/2030</option>
+              <option value="2030/2031">2030/2031</option>
+              <option value="2031/2032">2031/2032</option>
+            </select>
+          </div>
+          <button onclick="logoutStudent()" id="btnSidebarLogout" class="hidden w-full py-1.5 px-2.5 rounded-lg text-[11px] font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 border border-rose-200 dark:border-rose-900 transition-colors">
+            🚪 Abmelden (iPad freigeben)
+          </button>
+        </div>
+
+        <div class="mt-2 pt-1 border-t dark:border-slate-800">
+          <div class="flex justify-between text-xs font-medium mb-1">
+            <span class="text-slate-600 dark:text-slate-400">Jahresfortschritt</span>
+            <span id="overallProgressPercent" class="text-brand-600 dark:text-brand-400 font-bold">0%</span>
+          </div>
+          <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
+            <div id="overallProgressBar" class="bg-gradient-to-r from-indigo-500 to-brand-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1" id="navLinksContainer"></nav>
+
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between shrink-0">
+        <span>12 Einheiten • Klasse 8</span>
+        <button onclick="openModal('glossarModal')" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">GG-Reader 📖</button>
+      </div>
+    </aside>
+
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden md:hidden" onclick="toggleSidebar()"></div>
+
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 relative" id="mainScrollContainer">
+      <div class="max-w-5xl mx-auto space-y-8 pb-20" id="contentRoot"></div>
+    </main>
+  </div>
+
+  <!-- ==================== GLOBAL MODALS ==================== -->
+
+  <!-- Modal: Dual Student Login / Registration (school-student-auth) -->
+  <div id="studentLoginModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-indigo-200 dark:border-indigo-900 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">🔑 Schüler-Anmeldung</h3>
+        <button onclick="closeModal('studentLoginModal')" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1 touch-target">&times;</button>
+      </div>
+
+      <!-- Dual Tabs -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+        <button type="button" id="tabLoginExisting" onclick="switchLoginTab('login')" class="py-2 px-3 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 shadow-sm transition-all">
+          Ich habe ein Kürzel
+        </button>
+        <button type="button" id="tabLoginRegister" onclick="switchLoginTab('register')" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
+          Neues Kürzel anlegen
+        </button>
+      </div>
+
+      <!-- Tab 1: Existing Code Login -->
+      <div id="panelLoginExisting" class="space-y-3">
+        <p class="text-xs text-slate-600 dark:text-slate-400">Gib dein 4-stelliges Kürzel ein (z. B. <code class="font-mono font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">LMUE</code> für Lukas Müller), um nahtlos weiterzuarbeiten:</p>
+        <input type="text" id="inputStudentLoginCode" placeholder="KÜRZEL (Z. B. LMUE)" class="w-full text-center tracking-widest uppercase font-mono font-bold text-lg px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" onkeydown="if(event.key==='Enter') submitStudentCodeLogin()">
+        <button type="button" id="btnSubmitLoginCode" onclick="submitStudentCodeLogin()" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors touch-target">Stand laden &amp; Weiterarbeiten ✨</button>
+      </div>
+
+      <!-- Tab 2: New Student Registration -->
+      <div id="panelLoginRegister" class="space-y-3 hidden">
+        <p class="text-xs text-slate-600 dark:text-slate-400">Trage deinen vollständigen Namen und deine Klasse ein. Dein persönliches Kürzel wird automatisch erstellt:</p>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="regFirstName" placeholder="Vorname" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" oninput="updateRegPreviewCode()">
+          <input type="text" id="regLastName" placeholder="Nachname" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" oninput="updateRegPreviewCode()">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="regSchoolClass" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none font-medium">
+            <option value="">-- Klasse wählen --</option>
+            <option value="8a">Klasse 8a</option>
+            <option value="8b">Klasse 8b</option>
+            <option value="8c">Klasse 8c</option>
+          </select>
+          <select id="regSchoolYear" class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none font-medium">
+            <option value="2026/2027">2026/2027</option>
+            <option value="2027/2028">2027/2028</option>
+            <option value="2028/2029">2028/2029</option>
+            <option value="2029/2030">2029/2030</option>
+          </select>
+        </div>
+        <div id="regPreviewBox" class="hidden bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 rounded-xl p-2.5 text-xs font-mono font-bold flex items-center justify-between">
+          <span>🔑 Dein Kürzel: <span id="regPreviewCodeText" class="text-sm tracking-wider"></span></span>
+          <span class="text-[10px] font-sans font-normal text-amber-700 dark:text-amber-300">Gut merken!</span>
+        </div>
+        <button type="button" id="btnSubmitRegister" onclick="submitStudentRegistration()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors touch-target">Kürzel anlegen &amp; Starten 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Chapter Unlock via Word -->
+  <div id="unlockModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-indigo-200 dark:border-indigo-900 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">🔓 Kapitel mit Freischaltwort öffnen</h3>
+        <button onclick="closeModal('unlockModal')" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1 touch-target">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-400">Gib das Freischaltwort von der Tafel / Smartboard ein:</p>
+      <div class="space-y-3">
+        <input type="text" id="chapterCodeInput" placeholder="Freischaltcode eingeben..." class="w-full text-center tracking-widest uppercase font-mono font-bold text-base px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" onkeydown="if(event.key==='Enter') submitUnlockCode()">
+        <button onclick="submitUnlockCode()" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors">Freischalten ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Backup & Restore -->
+  <div id="backupModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">Lokales Datei-Backup</h3>
+        <button onclick="closeModal('backupModal')" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1 touch-target">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <h4 class="font-bold text-sm mb-1 text-brand-600 dark:text-brand-400">Datei laden</h4>
+          <label class="w-full py-2 px-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 cursor-pointer shadow-sm">
+            Datei auswählen
+            <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importWorkbookJSON(event)">
+          </label>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col justify-between">
+          <h4 class="font-bold text-sm mb-1">Datei sichern</h4>
+          <button onclick="exportWorkbookJSON()" class="w-full py-2 px-3 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-slate-800 dark:text-slate-100 font-medium text-xs rounded-lg">Herunterladen</button>
+        </div>
+      </div>
+      <div class="pt-2 border-t dark:border-slate-800 flex justify-between items-center">
+        <button onclick="resetWorkbook()" class="text-xs text-rose-500 hover:underline">Heft leeren (Reset)</button>
+        <button onclick="closeModal('backupModal')" class="px-4 py-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg text-xs font-medium">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: GG Reader & Glossar -->
+  <div id="glossarModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[85vh] p-6 shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col space-y-4">
+      <div class="flex items-center justify-between border-b pb-3 dark:border-slate-800">
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">📖 Meine Grundgesetz-Karte</h3>
+        <button onclick="closeModal('glossarModal')" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1 touch-target">&times;</button>
+      </div>
+      <div class="flex-1 overflow-y-auto space-y-3 text-xs pr-2" id="glossarList"></div>
+      <div class="border-t pt-3 dark:border-slate-800 text-right">
+        <button onclick="closeModal('glossarModal')" class="px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-medium">Verstanden</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Delete Student -->
+  <div id="confirmDeleteModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-rose-200 dark:border-rose-900 space-y-4">
+      <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+        <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-950 flex items-center justify-center text-xl shrink-0">⚠️</div>
+        <h3 class="font-bold text-base text-slate-900 dark:text-white">Schülerarbeit löschen?</h3>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" id="confirmDeleteText">Möchtest du diese Schülerarbeit wirklich unwiderruflich aus der Datenbank löschen?</p>
+      <div class="pt-2 flex justify-end gap-2 border-t dark:border-slate-800">
+        <button onclick="closeModal('confirmDeleteModal')" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold">Abbrechen</button>
+        <button onclick="executeStudentDelete()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-md">Unwiderruflich löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Teacher PIN & Live-Dashboard -->
+  <div id="teacherModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-amber-200 dark:border-amber-900/50 space-y-5">
+      <div class="flex items-center justify-between border-b pb-3 dark:border-slate-800">
+        <h3 class="font-bold text-lg text-amber-600 dark:text-amber-400 flex items-center gap-2">🔒 Lehrer-Dashboard & Live-Klassenübersicht</h3>
+        <button onclick="closeModal('teacherModal')" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1 touch-target">&times;</button>
+      </div>
+
+      <div id="teacherAuthSection" class="space-y-3 py-4 max-w-md mx-auto">
+        <p class="text-xs text-slate-600 dark:text-slate-400">Geben Sie das Lehrkraft-Passwort ein:</p>
+        <div class="flex gap-2">
+          <input type="password" id="teacherPinInput" placeholder="Passwort eingeben..." class="flex-1 text-sm px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" onkeydown="if(event.key==='Enter') verifyTeacherPin()">
+          <button onclick="verifyTeacherPin()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm rounded-lg">Freischalten</button>
+        </div>
+      </div>
+
+      <div id="teacherDashboardSection" class="space-y-6 hidden text-xs">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div>
+            <h4 class="font-bold text-sm text-indigo-600 dark:text-indigo-400 mb-1">📡 Zentrale Live-Freigabe (Alle 12 Stunden)</h4>
+            <p class="text-slate-500 mb-2">Schaltet Kapitel auf allen Schüler-iPads in Echtzeit frei:</p>
+            <div class="flex flex-wrap gap-1" id="remoteUnlockButtonGroup"></div>
+          </div>
+          <div class="flex flex-col justify-between">
+            <label class="flex items-center gap-2 font-medium cursor-pointer text-slate-700 dark:text-slate-300 mt-2">
+              <input type="checkbox" id="chkShowSolutions" onchange="toggleSolutions(this.checked)" class="w-4 h-4 text-amber-600 rounded">
+              <span>Musterlösungen & Erwartungshorizonte anzeigen</span>
+            </label>
+            <div class="pt-2 flex items-center justify-between text-[11px] text-slate-400">
+              <span id="liveStudentCountLabel">0 Schüler erfasst</span>
+              <button onclick="logoutTeacher()" class="text-rose-500 font-bold hover:underline">Abmelden</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700" id="teacherClassFilterTabs">
+              <button onclick="setTeacherClassFilter('ALL')" id="tabFilter_ALL" class="px-3 py-1.5 rounded-lg font-bold text-xs bg-indigo-600 text-white shadow-sm">Alle (<span id="count_ALL">0</span>)</button>
+              <button onclick="setTeacherClassFilter('8a')" id="tabFilter_8a" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-300">8a (<span id="count_8a">0</span>)</button>
+              <button onclick="setTeacherClassFilter('8b')" id="tabFilter_8b" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-300">8b (<span id="count_8b">0</span>)</button>
+              <button onclick="setTeacherClassFilter('8c')" id="tabFilter_8c" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-300">8c (<span id="count_8c">0</span>)</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="relative min-w-[180px] flex-1">
+                <input type="text" id="teacherSearchFilter" placeholder="Name, Klasse oder Kürzel..." class="w-full pl-7 pr-3 py-1.5 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" oninput="renderTeacherStudentTable()">
+                <span class="absolute left-2.5 top-1.5 text-slate-400">🔍</span>
+              </div>
+              <button onclick="exportTeacherCSV()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm shrink-0">📥 CSV-Export</button>
+            </div>
+          </div>
+
+          <div class="border rounded-xl overflow-hidden border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold">
+                    <th class="p-3">Schüler/in (Nachname, Vorname)</th>
+                    <th class="p-3">Klasse</th>
+                    <th class="p-3">Kürzel (Login)</th>
+                    <th class="p-3">💡 Hilfen</th>
+                    <th class="p-3">Fortschritt</th>
+                    <th class="p-3">Punkte</th>
+                    <th class="p-3">Zuletzt aktiv</th>
+                    <th class="p-3 text-right">Aktionen</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherStudentTableBody" class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr><td colspan="8" class="p-4 text-center text-slate-400 italic">Noch keine Schülerergebnisse empfangen...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="studentDetailViewer" class="hidden p-4 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/40 dark:bg-indigo-950/20 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2 dark:border-slate-800">
+            <div>
+              <h4 class="font-bold text-sm text-indigo-900 dark:text-indigo-200" id="detailStudentHeader">Ausarbeitung ansehen</h4>
+              <span class="text-[11px] text-slate-500" id="detailStudentMeta"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="detailTotalScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200 font-mono font-bold text-xs">0 / 0 Pkt.</span>
+              <button onclick="saveStudentGrading()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow-sm">💾 Bewertung speichern</button>
+              <button onclick="closeStudentDetails()" class="px-3 py-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg text-xs font-medium">Schließen</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 space-y-1.5">
+              <h5 class="font-bold text-xs text-amber-900 dark:text-amber-300">💡 In Anspruch genommene Formulierungshilfen &amp; Wortspeicher:</h5>
+              <div id="detailStudentScaffolding" class="text-xs text-slate-700 dark:text-slate-300 space-y-1"></div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 space-y-1.5">
+              <label class="block font-bold text-xs text-emerald-900 dark:text-emerald-300">📝 Gesamtrückmeldung an Schüler/in:</label>
+              <textarea id="detailTeacherComment" rows="2" placeholder="Gesamtfeedback zur Mappe eingeben..." class="w-full text-xs p-2 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+          </div>
+
+          <div class="space-y-3 max-h-[28rem] overflow-y-auto pr-2" id="detailStudentAnswers"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== CORE SCRIPT & DATA MODEL ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+    async function loadFirebaseConfig() {
+      if (firebaseConfig && firebaseConfig.apiKey) return firebaseConfig;
+      const res = await fetch('/api/firebase-config', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Firebase config HTTP ${res.status}`);
+      const cfg = await res.json();
+      if (!cfg || !cfg.apiKey || !cfg.projectId) {
+        throw new Error('Firebase configuration incomplete');
+      }
+      firebaseConfig = cfg;
+      return firebaseConfig;
+    }
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let authReadyPromise = null;
+    let submissionsMap = {};
+    let activeTeacherClassTab = "ALL";
+    let pendingDeleteDocId = null;
+    let activeGradingDocId = null;
+
+    const UNLOCK_CODES = {
+      "START": "intro", "STAAT": "ch1", "WUERDE": "ch2", "FREIHEIT": "ch3", "GLEICHHEIT": "ch4",
+      "GLAUBE": "ch5", "MEINUNG": "ch6", "DEMO": "ch7", "REPUBLIK": "ch8", "WAHLEN": "ch9",
+      "KONFLIKT": "ch10", "EWIGKEIT": "ch11", "KOMPASS": "ch12", "METHODEN": "ch13", "ALLEFREI": "ALL"
+    };
+
+    // ================= 1:1 DATA MODEL OF ALL 12 WORKBOOK LESSONS =================
+    const LESSONS = [
+      {
+        id: "ch1",
+        num: "1",
+        title: "Was ist das Grundgesetz?",
+        goal: "Das Grundgesetz als Verfassung verstehen und seine Bedeutung für das eigene Leben erkennen.",
+        wissen: [
+          { q: "1. Erkläre mit eigenen Worten, was eine Verfassung ist.", key: "ch1_a1", placeholder: "Eine Verfassung ist...", starters: ["Eine Verfassung ist das oberste Grundgesetz...", "Sie regelt die Rechte der Bürger und..."], words: ["Grundgesetz", "Staatsgewalt", "Bürgerrechte", "Machtbegrenzung"], solution: "Eine Verfassung ist das rechtliche Fundament eines Staates. Sie garantiert die Grundrechte, legt die Staatsstruktur (Demokratie, Bundesstaat) fest und schützt vor Machtmissbrauch." },
+          { q: "2. Nenne drei Bereiche des Zusammenlebens, die durch gemeinsame Regeln geregelt werden.", key: "ch1_a2", placeholder: "1. Straßenverkehr, 2. Schule, 3. ...", starters: ["Gemeinsame Regeln brauchen wir im...", "Ohne Regeln gäbe es Konflikte im..."], words: ["Verkehrsregeln", "Schulordnung", "Datenschutz", "Arbeitsrecht"], solution: "1. Straßenverkehr (Vorfahrt, Ampeln sichern Leben). 2. Schule (Hausordnung sichert Lernen). 3. Internet/Medien (Datenschutz, Urheberrecht)." },
+          { q: "3. Überlege: Warum braucht ein Staat Regeln, die auch für die Regierung gelten?", key: "ch1_a3", placeholder: "Die Regierung braucht Regeln, weil...", starters: ["Auch die Regierung muss sich an Gesetze halten, damit...", "Das verhindert Willkür und..."], words: ["Rechtsstaatsprinzip", "Willkürverbot", "Gewaltenteilung", "Machtkontrolle"], solution: "Rechtsstaatsprinzip: Niemand steht über dem Gesetz. Regeln für die Regierung verhindern Diktatur, Willkür und Machtmissbrauch und schützen die Freiheit der Bürger." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Ordne die Begriffe „Grundrecht“, „Gesetz“, „Verfassung“ und „Regel“ auf einem Blatt (oder digital) in einem Zusammenhangsdiagramm an. Verbinde die Begriffe mit Pfeilen und beschrifte jeden Pfeil mit einem kurzen Satz. Vergleicht anschließend eure Diagramme zu zweit und markiert eine Verbindung, die ihr verändern würdet.",
+        anwendenKey: "ch1_c_diagramm",
+        anwendenSolution: "Verfassung ist das oberste Fundament -> enthält Grundrechte -> Gesetze müssen verfassungskonform sein -> Regeln im Alltag setzen Gesetze konkret um.",
+        reflexion: "Welche Regel aus deinem Alltag schützt dich oder deine Freiheit? Erkläre, warum.",
+        reflexionKey: "ch1_d_reflexion"
+      },
+      {
+        id: "ch2",
+        num: "2",
+        title: "Artikel 1 – Menschenwürde",
+        goal: "Die Menschenwürde als zentralen Wert des Grundgesetzes verstehen und auf konkrete Situationen anwenden.",
+        articleRef: "Art. 1 Abs. 1 GG: „Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.“",
+        wissen: [
+          { q: "1. Lies Art. 1 Abs. 1 GG.", key: "ch2_a1_read", type: "checkbox", label: "Art. 1 Abs. 1 GG gelesen" },
+          { q: "2. Erkläre den Satz „Die Würde des Menschen ist unantastbar“ in deinen eigenen Worten.", key: "ch2_a2", placeholder: "Unantastbar bedeutet...", starters: ["'Unantastbar' bedeutet, dass kein Mensch jemals...", "Die Würde gilt ausnahmslos für jeden..."], words: ["Menschenwürde", "Objektformel", "Gleichwertigkeit", "Grundrechtsträger"], solution: "Unantastbar bedeutet: Die Menschenwürde steht über allem. Sie kann durch kein Gesetz eingeschränkt oder abgewogen werden." },
+          { q: "3. Unterstreiche im Artikel, was der Staat tun muss (und notiere es hier).", key: "ch2_a3", placeholder: "Der Staat muss...", starters: ["Im Artikel stehen zwei Verpflichtungen des Staates...", "Erste Pflicht: ... / Zweite Pflicht: ..."], words: ["Achtungspflicht", "Schutzauftrag", "Staatliche Gewalt"], solution: "'Achten' = Der Staat darf Bürger nicht erniedrigen oder quälen. 'Schützen' = Der Staat muss Menschen vor Übergriffen durch Dritte verteidigen." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Bearbeitet zu zweit die drei Fälle: A: Eine Person wird wegen ihres Aussehens öffentlich vorgeführt. B: Ein Gefangener wird absichtlich erniedrigt. C: Jemand erhält eine schlechte Note. Entscheidet jeweils: „Menschenwürde verletzt\" / „nicht eindeutig\" / „keine Verletzung\". Begründet jede Entscheidung mit einem konkreten Hinweis aus Art. 1. Formuliert anschließend eine Situation, bei der ihr unsicher wärt.",
+        anwendenKey: "ch2_c_cases",
+        anwendenSolution: "Fall A: Verletzt (Prangerwirkung/Objektformel). Fall B: Eindeutig verletzt (menschenunwürdige Behandlung). Fall C: Keine Verletzung (Leistungsbewertung berührt nicht den Wesensgehalt der Menschenwürde).",
+        reflexion: "Ist jede gemeine Bemerkung automatisch eine Verletzung der Menschenwürde? Begründe deine Position und nenne ein Gegenargument.",
+        reflexionKey: "ch2_d_reflexion"
+      },
+      {
+        id: "ch3",
+        num: "3",
+        title: "Artikel 2 – Freiheit und körperliche Unversehrtheit",
+        goal: "Freiheit als Grundrecht verstehen und Grenzen der eigenen Freiheit erkennen.",
+        articleRef: "Art. 2 GG: „(1) Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit, soweit er nicht die Rechte anderer verletzt... (2) Jeder hat das Recht auf Leben und körperliche Unversehrtheit.“",
+        wissen: [
+          { q: "1. Lies Art. 2 GG.", key: "ch3_a1_read", type: "checkbox", label: "Art. 2 GG gelesen" },
+          { q: "2. Markiere die beiden großen Schutzbereiche des Artikels (und benenne sie hier).", key: "ch3_a2", placeholder: "Die zwei Schutzbereiche sind...", starters: ["Absatz 1 schützt die...", "Absatz 2 schützt das..."], words: ["Persönlichkeitsentfaltung", "Körperliche Unversehrtheit", "Freiheit der Person"], solution: "1. Freie Entfaltung der Persönlichkeit (Handlungsfreiheit). 2. Recht auf Leben, körperliche Unversehrtheit und Freiheit der Person." },
+          { q: "3. Erkläre, warum Freiheit nicht bedeutet, alles tun zu dürfen.", key: "ch3_a3", placeholder: "Freiheit hat Grenzen, weil...", starters: ["Die eigene Freiheit endet dort, wo...", "Schranken sind notwendig, damit..."], words: ["Schrankentrias", "Rechte anderer", "Gesetzesordnung", "Sittengesetz"], solution: "Schranken von Art. 2 Abs. 1: Rechte anderer, verfassungsmäßige Ordnung (Gesetze) und Sittengesetz dürfen nicht verletzt werden." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Führt eine „Freiheitsprüfung\" durch. Prüft diese Aussagen: A: „Ich darf im Unterricht laut Musik hören, weil ich frei bin.\" B: „Ich darf meine Meinung sagen, auch wenn andere anderer Meinung sind.\" C: „Ich darf jemanden schlagen, wenn ich wütend bin.\" D: „Ich darf meine Freizeit selbst gestalten.\" Entscheidet jeweils, welches Recht betroffen ist und ob Rechte anderer verletzt werden. Formuliert zu einem Fall eine faire Regel.",
+        anwendenKey: "ch3_c_pruefung",
+        anwendenSolution: "A: Nicht erlaubt (stört Recht anderer auf Bildung). B: Erlaubt (Art. 5 / Art. 2). C: Verboten (verletzt Art. 2 Abs. 2 / StGB). D: Erlaubt (Art. 2 Abs. 1).",
+        reflexion: "Wo würdest du die Grenze deiner Freiheit ziehen, wenn dadurch die Freiheit einer anderen Person eingeschränkt wird?",
+        reflexionKey: "ch3_d_reflexion"
+      },
+      {
+        id: "ch4",
+        num: "4",
+        title: "Artikel 3 – Gleichheit und Diskriminierung",
+        goal: "Gleichheit, Gleichberechtigung und gerechte Behandlung unterscheiden und Diskriminierung erkennen.",
+        articleRef: "Art. 3 GG: „(1) Alle Menschen sind vor dem Gesetz gleich. (3) Niemand darf wegen seines Geschlechtes, Abstammung, Sprache, Glaubens oder einer Behinderung benachteiligt werden.“",
+        wissen: [
+          { q: "1. Lies Art. 3 GG.", key: "ch4_a1_read", type: "checkbox", label: "Art. 3 GG gelesen" },
+          { q: "2. Erkläre den Unterschied zwischen „gleich\" und „gerecht\".", key: "ch4_a2", placeholder: "Gleich bedeutet..., gerecht bedeutet...", starters: ["Gleichheit bedeutet, dass alle dieselbe...", "Gerechtigkeit berücksichtigt jedoch..."], words: ["Chancengleichheit", "Nachteilsausgleich", "Gleichbehandlung"], solution: "'Gleich' = Alle bekommen formal exakt dasselbe. 'Gerecht' = Individuelle Voraussetzungen/Nachteile werden berücksichtigt (z. B. Rampe für Rollstuhlfahrer)." },
+          { q: "3. Nenne zwei Gründe, aus denen Menschen nach Art. 3 nicht benachteiligt werden dürfen.", key: "ch4_a3", placeholder: "Zwei Diskriminierungsverbote...", starters: ["Nach Art. 3 Abs. 3 darf niemand benachteiligt werden wegen...", "Ebenso verboten ist Benachteiligung wegen..."], words: ["Geschlecht", "Abstammung", "Glaube", "Behinderung", "Sprache"], solution: "Z. B. Geschlecht, Abstammung, Rasse, Sprache, Heimat/Herkunft, Glaube, politische Anschauungen oder Behinderung." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Analysiert vier Fälle: A: Alle bekommen dieselbe Aufgabe, obwohl eine Person eine Sehbeeinträchtigung hat. B: Ein Mädchen darf nicht Fußball spielen. C: Eine Person mit Rollstuhl bekommt eine Rampe. D: Zwei Personen erhalten unterschiedliche Aufgaben, weil eine Person deutlich jünger ist. Ordnet jeden Fall ein: „gleich\", „gerecht\", „ungerecht\" oder „Diskriminierung\". Begründet eure Entscheidung und diskutiert anschließend einen Fall, bei dem mehrere Antworten möglich sind.",
+        anwendenKey: "ch4_c_cases",
+        anwendenSolution: "A: Ungerecht / Benachteiligung (fehlender Nachteilsausgleich). B: Diskriminierung (wegen Geschlecht). C: Gerecht (Herstellung von Chancengleichheit). D: Differenzierung sachlich gerechtfertigt (altersgerechte Förderung).",
+        reflexion: "Kann eine unterschiedliche Behandlung trotzdem gerecht sein? Formuliere ein Beispiel und erkläre es.",
+        reflexionKey: "ch4_d_reflexion"
+      },
+      {
+        id: "ch5",
+        num: "5",
+        title: "Artikel 4 – Glaubens- und Gewissensfreiheit",
+        goal: "Glaubens-, Gewissens- und Religionsfreiheit verstehen und unterschiedliche Überzeugungen respektvoll abwägen.",
+        articleRef: "Art. 4 GG: „(1) Die Freiheit des Glaubens, des Gewissens und die Freiheit des religiösen und weltanschaulichen Bekenntnisses sind unverletzlich. (2) Die ungestörte Religionsausübung wird gewährleistet.“",
+        wissen: [
+          { q: "1. Lies Art. 4 GG.", key: "ch5_a1_read", type: "checkbox", label: "Art. 4 GG gelesen" },
+          { q: "2. Erkläre, was unter Glaubens- und Gewissensfreiheit verstanden werden kann.", key: "ch5_a2", placeholder: "Glaubens- und Gewissensfreiheit bedeutet...", starters: ["Art. 4 garantiert, dass jeder frei entscheiden darf, was...", "Niemand darf gezwungen werden, an..."], words: ["Positive Religionsfreiheit", "Negative Religionsfreiheit", "Gewissensentscheidung"], solution: "Schutz des Rechts, eine Religion/Weltanschauung zu haben und auszuüben (positiv) oder keine zu haben (negativ), sowie Gewissensfreiheit." },
+          { q: "3. Nenne eine Situation, in der unterschiedliche Überzeugungen aufeinandertreffen könnten.", key: "ch5_a3", placeholder: "Ein Konfliktbeispiel...", starters: ["Ein Konflikt kann entstehen, wenn...", "Zum Beispiel bei schulischen Aktivitäten wie..."], words: ["Speisevorschriften", "Feiertage", "Schwimmunterricht", "Kopftuch"], solution: "Z. B. religiöse Feiertage vs. Schulpflicht, Speisevorschriften in der Mensa, religiöse Kleidung." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Spielt folgenden Fall: Eine Schülerin möchte aus religiösen Gründen eine bestimmte schulische Aktivität nicht durchführen. Eine andere Person findet das unfair. Rollen: Schülerin, Mitschüler, Lehrkraft, Beobachter. Jede Rolle formuliert zwei Interessen und zwei Argumente. Entwickelt danach gemeinsam eine Lösung, die möglichst viele Interessen berücksichtigt. Die Beobachter notieren, welches Argument besonders überzeugend war und warum.",
+        anwendenKey: "ch5_c_roleplay",
+        anwendenSolution: "Lösung erfordert praktische Konkordanz: Religionsfreiheit der Schülerin abwägen gegen staatlichen Erziehungsauftrag und Gleichbehandlung aller Schüler (z.B. alternative Aufgabenstellung).",
+        reflexion: "Muss ich eine Überzeugung gut finden, um die Person zu respektieren? Begründe.",
+        reflexionKey: "ch5_d_reflexion"
+      },
+      {
+        id: "ch6",
+        num: "6",
+        title: "Artikel 5 – Meinungsfreiheit",
+        goal: "Meinungsfreiheit verstehen und kritisch zwischen Meinung, Beleidigung, Tatsachenbehauptung und problematischen Aussagen unterscheiden.",
+        articleRef: "Art. 5 GG: „(1) Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern... (2) Diese Rechte finden ihre Schranken in den Vorschriften der allgemeinen Gesetze, Jugendschutz und persönlicher Ehre.“",
+        wissen: [
+          { q: "1. Lies Art. 5 Abs. 1 und 2 GG.", key: "ch6_a1_read", type: "checkbox", label: "Art. 5 Abs. 1 und 2 GG gelesen" },
+          { q: "2. Erkläre, warum Meinungsfreiheit nicht grenzenlos ist.", key: "ch6_a2", placeholder: "Meinungsfreiheit ist nicht grenzenlos, weil...", starters: ["Grenzen sind notwendig, um...", "Laut Art. 5 Abs. 2 endet die Freiheit bei..."], words: ["Schranken", "Allgemeine Gesetze", "Jugendschutz", "Persönliche Ehre"], solution: "Schranken nach Art. 5 Abs. 2 GG: Allgemeine Gesetze (z.B. StGB gegen Volksverhetzung), Jugendschutz und das Recht der persönlichen Ehre (Schutz vor Beleidigung)." },
+          { q: "3. Unterscheide „Meinung\" und „Tatsachenbehauptung\".", key: "ch6_a3", placeholder: "Eine Meinung ist..., eine Tatsache ist...", starters: ["Eine Meinung ist ein persönliches Werturteil, das...", "Eine Tatsachenbehauptung beschreibt Fakten und kann..."], words: ["Werturteil", "Wahrheitsbeweis", "Faktencheck"], solution: "Meinung = Werturteil, nicht beweisbar (geschützt). Tatsachenbehauptung = Tatsachenfeststellung, überprüfbar auf wahr/falsch (unwahre Behauptungen sind nicht geschützt)." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Führt einen Mediencheck durch. Prüft diese Aussagen: A: „Ich finde den Film langweilig.“ B: „Der Film dauert 120 Minuten.“ C: „Alle Menschen dieser Gruppe sind …“ D: „Ich finde die Entscheidung unfair.“ Ordnet sie als Meinung oder Tatsachenbehauptung ein. Prüft anschließend, ob eine rechtliche Grenze berührt sein könnte. Wichtig: Begründe, statt nur „erlaubt/verboten“ zu sagen.",
+        anwendenKey: "ch6_c_mediacheck",
+        anwendenSolution: "A: Meinung (geschützt). B: Tatsache (wahrheitsüberprüfbar). C: Pauschalisierende Tatsachenbehauptung / Schmähung (Gefahr der Volksverhetzung/Diskriminierung). D: Meinung (geschützt).",
+        reflexion: "Prüfe kritisch die Aussage: „Ich darf alles sagen, weil ich Meinungsfreiheit habe.\" Formuliere ein Argument dafür und zwei dagegen.",
+        reflexionKey: "ch6_d_reflexion"
+      },
+      {
+        id: "ch7",
+        num: "7",
+        title: "Artikel 8 – Versammlungsfreiheit",
+        goal: "Versammlungsfreiheit als demokratisches Beteiligungsrecht verstehen und Grenzen friedlicher Versammlungen reflektieren.",
+        articleRef: "Art. 8 GG: „Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln.“",
+        wissen: [
+          { q: "1. Lies Art. 8 GG.", key: "ch7_a1_read", type: "checkbox", label: "Art. 8 GG gelesen" },
+          { q: "2. Erkläre „friedlich und ohne Waffen\".", key: "ch7_a2", placeholder: "Friedlich und ohne Waffen bedeutet...", starters: ["Das bedeutet, dass Versammlungen gewaltfrei...", "Waffen und Vermummung sind verboten, weil..."], words: ["Gewaltfreiheit", "Waffenverbot", "Vermummungsverbot"], solution: "Nur gewaltfreie Versammlungen ohne mitgeführte Waffen oder gefährliche Gegenstände fallen unter den Grundrechtsschutz." },
+          { q: "3. Nenne zwei Gründe, warum Menschen demonstrieren.", key: "ch7_a3", placeholder: "Gründe für Demos...", starters: ["Menschen demonstrieren, um...", "Sie wollen auf ein Problem aufmerksam machen wie..."], words: ["Meinungskundgabe", "Politischer Druck", "Öffentlichkeit", "Bürgerbeteiligung"], solution: "1. Öffentliche Aufmerksamkeit für Missstände schaffen. 2. Politische Entscheidungen beeinflussen und Interessen bündeln." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Plant eine fiktive Demonstration für ein Thema aus dem Schulalltag. Legt Motto, Ziel, Forderung und Regeln fest. Eine Gruppe übernimmt die Rolle der Organisierenden, eine zweite die der Anwohner, eine dritte die der Stadtverwaltung. Verhandelt anschließend über Ort, Zeitpunkt und Ablauf. Formuliert am Ende eine Vereinbarung und erklärt, warum sie fair ist.",
+        anwendenKey: "ch7_c_demo",
+        anwendenSolution: "Motto & Forderung festlegen, Anmeldung bei der Versammlungsbehörde (48h vorher), Routenabsprache, Ordnerkonzept und Deeskalation.",
+        reflexion: "Warum muss eine Demokratie auch unbequeme Meinungen aushalten?",
+        reflexionKey: "ch7_d_reflexion"
+      },
+      {
+        id: "ch8",
+        num: "8",
+        title: "Artikel 20 – Demokratie und Rechtsstaat",
+        goal: "Die Staatsstrukturprinzipien aus Art. 20 kennenlernen und auf politische Situationen anwenden.",
+        articleRef: "Art. 20 GG: „(1) Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat. (2) Alle Staatsgewalt geht vom Volke aus. (3) Die Gesetzgebung ist an die verfassungsmäßige Ordnung... gebunden.“",
+        wissen: [
+          { q: "1. Lies Art. 20 Abs. 1-3 GG.", key: "ch8_a1_read", type: "checkbox", label: "Art. 20 Abs. 1-3 GG gelesen" },
+          { q: "2. Erkläre Demokratie, Rechtsstaat und Sozialstaat.", key: "ch8_a2", placeholder: "Demokratie: ..., Rechtsstaat: ..., Sozialstaat: ...", starters: ["Demokratie bedeutet Volksherrschaft durch...", "Rechtsstaat bindet alle staatliche Gewalt an...", "Sozialstaat garantiert Hilfe für..."], words: ["Volkssouveränität", "Gewaltenteilung", "Gesetzesbindung", "Soziale Sicherung"], solution: "Demokratie = Herrschaft des Volkes durch freie Wahlen. Rechtsstaat = Bindung an Gesetze, unabhängige Gerichte, Gewaltenteilung. Sozialstaat = Soziale Sicherheit und Fürsorge." },
+          { q: "3. Erkläre mit eigenen Worten, was „Alle Staatsgewalt geht vom Volke aus\" bedeutet.", key: "ch8_a3", placeholder: "Das bedeutet...", starters: ["Das Volk ist der oberste Souverän und...", "Die Macht wird durch Wahlen auf..."], words: ["Volkssouveränität", "Wahlen", "Abstimmungen", "Repräsentanten"], solution: "Volkssouveränität: Die Bürger legitimieren die Herrschenden durch regelmäßige Wahlen und Abstimmungen." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Bearbeitet das Sortierspiel: Ordnet zehn Beispiele den Begriffen Demokratie, Rechtsstaat, Sozialstaat oder keinem davon zu. Wählt danach zwei Beispiele aus, bei denen ihr euch uneinig wart. Diskutiert sie und entscheidet euch erst nach Austausch der Argumente. Zeichnet anschließend ein Schaubild, das zeigt, wie Gesetzgebung, Verwaltung und Rechtsprechung voneinander unterschieden werden.",
+        anwendenKey: "ch8_c_sort",
+        anwendenSolution: "Gewaltenteilung: Legislative (Bundestag beschließt Gesetze), Exekutive (Regierung/Polizei führt aus), Judikative (unabhängige Gerichte kontrollieren).",
+        reflexion: "Kann eine demokratisch gewählte Mehrheit trotzdem etwas beschließen, das unfair oder rechtswidrig ist? Begründe.",
+        reflexionKey: "ch8_d_reflexion"
+      },
+      {
+        id: "ch9",
+        num: "9",
+        title: "Artikel 21 und 38 – Parteien und Wahlen",
+        goal: "Die Rolle von Parteien und die Wahlgrundsätze verstehen und politische Informationen kritisch prüfen.",
+        articleRef: "Art. 21 GG: „Die Parteien wirken bei der politischen Willensbildung des Volkes mit.“\nArt. 38 GG: „Die Abgeordneten... werden in allgemeiner, unmittelbarer, freier, gleicher und geheimer Wahl gewählt.“",
+        wissen: [
+          { q: "1. Lies Art. 21 GG und Art. 38 Abs. 1 GG.", key: "ch9_a1_read", type: "checkbox", label: "Art. 21 & Art. 38 GG gelesen" },
+          { q: "2. Erkläre die Begriffe „frei\", „gleich\" und „geheim\".", key: "ch9_a2", placeholder: "Frei: ..., Gleich: ..., Geheim: ...", starters: ["Frei bedeutet ohne Zwang oder...", "Gleich bedeutet, dass jede Stimme...", "Geheim bedeutet in einer unüberwachten..."], words: ["Wahlfreiheit", "Zählwert", "Wahlkabine", "Stimmgeheimnis"], solution: "Frei = ohne Druck/Einschüchterung. Gleich = jede Stimme zählt genau gleich viel. Geheim = Stimmabgabe erfolgt unbeobachtet." },
+          { q: "3. Nenne zwei Aufgaben politischer Parteien.", key: "ch9_a3", placeholder: "Aufgaben der Parteien...", starters: ["Parteien bündeln politische Interessen von...", "Sie stellen Kandidaten für..."], words: ["Willensbildung", "Kandidatenaufstellung", "Programmdebatte", "Bürgerbeteiligung"], solution: "1. Mitwirkung an der politischen Willensbildung. 2. Aufstellung von Kandidaten für Parlamente. 3. Ausarbeitung politischer Programme." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Führt eine Klassenwahl durch. Gruppen entwickeln jeweils ein Programm mit drei Forderungen. Erstellt einen kurzen Wahlkampftext. Anschließend prüft ihr die Programme mit einer Checkliste: Ist die Forderung verständlich? Ist sie realistisch? Wen betrifft sie? Gibt es Argumente oder nur Versprechen? Führt die Wahl geheim durch und wertet das Ergebnis aus.",
+        anwendenKey: "ch9_c_election",
+        anwendenSolution: "Verständlichkeit & Realismus prüfen, geheime Wahlurne vorbereiten, Auszählung transparent durchführen.",
+        reflexion: "Wie kann man verhindern, dass Wahlentscheidungen nur aufgrund von Werbung, Sympathie oder kurzen Social-Media-Videos getroffen werden?",
+        reflexionKey: "ch9_d_reflexion"
+      },
+      {
+        id: "ch10",
+        num: "10",
+        title: "Grundrechte im Konflikt",
+        goal: "Grundrechtskonflikte erkennen, Argumente abwägen und ein begründetes Urteil formulieren.",
+        wissen: [
+          { q: "1. Erkläre, was ein Grundrechtskonflikt ist.", key: "ch10_a1", placeholder: "Ein Grundrechtskonflikt entsteht, wenn...", starters: ["Ein Grundrechtskonflikt liegt vor, wenn die Ausübung eines Rechts...", "Zwei verfassungsrechtlich geschützte Positionen..."], words: ["Kollision", "Praktische Konkordanz", "Abwägung", "Verhältnismäßigkeit"], solution: "Ein Konflikt entsteht, wenn die Ausübung des Grundrechts einer Person mit den Grundrechten einer anderen Person kollidiert." },
+          { q: "2. Nenne zwei Grundrechte, die miteinander kollidieren können.", key: "ch10_a2", placeholder: "Beispiel für zwei Grundrechte...", starters: ["Ein Beispiel ist Meinungsfreiheit (Art. 5) und...", "Oder Versammlungsfreiheit (Art. 8) und..."], words: ["Meinungsfreiheit", "Ehrenschutz", "Handlungsfreiheit", "Eigentum"], solution: "Z.B. Meinungsfreiheit (Art. 5) vs. Schutz der persönlichen Ehre (Art. 2/1); Versammlungsfreiheit (Art. 8) vs. Bewegungsfreiheit/Eigentum von Anwohnern (Art. 2/14)." },
+          { q: "3. Warum reicht es nicht, einfach zu sagen: „Mein Recht ist wichtiger\"?", key: "ch10_a3", placeholder: "Das reicht nicht, weil...", starters: ["Im Grundgesetz gibt es keine Rangordnung, die...", "Gerichte müssen im Einzelfall..."], words: ["Gleichrangigkeit", "Verhältnismäßigkeitsprüfung", "Kompromiss"], solution: "Grundrechte sind grundsätzlich gleichrangig. Es bedarf einer Verhältnismäßigkeitsprüfung, die einen schonenden Ausgleich (praktische Konkordanz) anstrebt." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Führt eine Mini-Gerichtsverhandlung durch. Fall: Eine Schule möchte Handys während des gesamten Schultages verbieten. Einige Schülerinnen und Schüler berufen sich auf Freiheit und Selbstbestimmung, die Schule auf Schutz, Ordnung und ungestörtes Lernen. Bestimmt die betroffenen Rechte und Interessen. Kläger- und Beklagtenseite sammeln jeweils drei Argumente. Das Richterteam fällt anschließend ein Urteil und muss mindestens zwei Gegenargumente berücksichtigen.",
+        anwendenKey: "ch10_c_court",
+        anwendenSolution: "Kläger: Art. 2 Abs. 1 GG (Kommunikation, Selbstbestimmung). Beklagte: Art. 7 GG (Erziehungsauftrag, Schutz vor Cybermobbing). Urteil: Differenzierte Regelung als milderes Mittel (z.B. Handyzonen in Pausen).",
+        reflexion: "Gibt es bei einem Grundrechtskonflikt immer eine Lösung, bei der alle zufrieden sind? Erkläre.",
+        reflexionKey: "ch10_d_reflexion"
+      },
+      {
+        id: "ch11",
+        num: "11",
+        title: "Artikel 79 – Darf man das Grundgesetz verändern?",
+        goal: "Verfassungsänderungen und die Grenzen der Änderbarkeit verstehen.",
+        articleRef: "Art. 79 Abs. 3 GG: „Eine Änderung dieses Grundgesetzes, durch welche die Gliederung des Bundes in Länder... oder die in den Artikeln 1 und 20 niedergelegten Grundsätze berührt werden, ist unzulässig.“",
+        wissen: [
+          { q: "1. Lies Art. 79 Abs. 1-3 GG.", key: "ch11_a1_read", type: "checkbox", label: "Art. 79 Abs. 1-3 GG gelesen" },
+          { q: "2. Erkläre, warum Verfassungsänderungen besonderen Regeln folgen.", key: "ch11_a2", placeholder: "Besondere Regeln gibt es, weil...", starters: ["Eine Verfassung muss stabil sein, damit nicht...", "Es braucht eine Zweidrittelmehrheit in..."], words: ["Zweidrittelmehrheit", "Bundestag", "Bundesrat", "Stabilität"], solution: "Stabilität: Einfache parlamentarische Mehrheiten dürfen die Spielregeln der Verfassung nicht willkürlich ändern (Erfordernis einer 2/3-Mehrheit in Bundestag und Bundesrat)." },
+          { q: "3. Erkläre den Begriff „Ewigkeitsklausel\".", key: "ch11_a3", placeholder: "Die Ewigkeitsklausel besagt...", starters: ["Die Ewigkeitsklausel in Art. 79 Abs. 3 bestimmt, dass...", "Sie schützt den Kern von Art. 1 und..."], words: ["Ewigkeitsgarantie", "Menschenwürde", "Demokratieprinzip", "Wehrhafte Demokratie"], solution: "Art. 79 Abs. 3 GG verbietet jede Änderung, die die Menschenwürde (Art. 1) oder die Grundsätze von Art. 20 (Demokratie, Rechtsstaat, Sozialstaat, Föderalismus) antastet." }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Verfassungswerkstatt: Entwickelt in Gruppen drei Änderungsvorschläge für das Grundgesetz. Mindestens einer soll zulässig, einer schwierig zu beurteilen und einer nach Art. 79 Abs. 3 unzulässig sein. Tauscht die Vorschläge mit einer anderen Gruppe. Diese muss entscheiden, welcher Vorschlag warum zulässig oder unzulässig ist. Vergleicht anschließend eure Begründungen mit dem Wortlaut von Art. 79.",
+        anwendenKey: "ch11_c_workshop",
+        anwendenSolution: "Zulässig: Z.B. Aufnahme von Kinderrechten in Art. 6. Schwierig: Wahlalter ab 16 bei Bundestagswahlen. Unzulässig: Abschaffung der Meinungsfreiheit oder Umwandlung in eine Diktatur.",
+        reflexion: "Welche Werte sollte ein demokratischer Staat niemals abschaffen dürfen? Begründe deine Auswahl.",
+        reflexionKey: "ch11_d_reflexion"
+      },
+      {
+        id: "ch12",
+        num: "12",
+        title: "Abschluss – Mein Grundgesetz-Kompass",
+        goal: "Wissen sichern, eigene Urteile formulieren und die Bedeutung des Grundgesetzes für das eigene Leben reflektieren.",
+        wissen: [
+          { q: "1. Ordne die wichtigsten Artikel den passenden Begriffen zu.", key: "ch12_a1", placeholder: "Art. 1 = ..., Art. 2 = ..., Art. 20 = ...", starters: ["Art. 1 steht für...", "Art. 20 regelt..."], words: ["Menschenwürde", "Freiheit", "Gleichheit", "Staatsprinzipien"], solution: "Art. 1: Menschenwürde, Art. 2: Entfaltung & Leben, Art. 3: Gleichheit, Art. 4: Glaube, Art. 5: Meinung, Art. 8: Versammlung, Art. 20: Staatsstruktur, Art. 21: Parteien, Art. 38: Wahlen, Art. 79: Ewigkeitsklausel." },
+          { q: "2. Erkläre drei Grundrechte ohne den Artikel vorzulesen.", key: "ch12_a2", placeholder: "1. ..., 2. ..., 3. ...", starters: ["Das Recht auf Leben bedeutet...", "Meinungsfreiheit erlaubt mir..."], words: ["Alltagsbezug", "Schutzpflicht", "Freiheitsgarantie"], solution: "Drei frei gewählte Grundrechte in eigenen Worten mit Alltagsbeispiel beschreiben." },
+          { q: "3. Formuliere eine eigene Frage, die du zum Grundgesetz weiter untersuchen möchtest.", key: "ch12_a3", placeholder: "Meine Frage zum Grundgesetz...", starters: ["Ich möchte genauer wissen, wie...", "Mich interessiert die Frage, ob..."], words: ["Zukunftsthemen", "Digitalisierung", "Klimaschutz"], solution: "Z.B. Wie schützt das Grundgesetz zukünftige Generationen (Art. 20a)? Welche Grundrechte gelten im digitalen Raum?" }
+        ],
+        kurzCheck: "Was ist die wichtigste Aussage des heutigen Artikels/Themas?",
+        anwenden: "Bearbeitet den Grundrechte-Check in Teams: Jede Person zieht eine Karte mit einem Artikel und erklärt ihn ohne den Artikel zu nennen. Das Team muss den Artikel erraten und einen passenden Alltagsfall nennen. Danach wählt jede Person einen Fall aus der Einheit aus, bei dem sie ihre Meinung verändert oder differenziert hat. Schreibe dazu: „Früher dachte ich … – heute denke ich …, weil …“. Tauscht euch anschließend im Galeriegang über eure Erkenntnisse aus.",
+        anwendenKey: "ch12_c_gallery",
+        anwendenSolution: "Reflexion des eigenen Lernzuwachses von einer starren Meinung hin zu differenziertem Abwägen.",
+        reflexion: "Was bedeutet das Grundgesetz für dein Leben, obwohl du selbst noch keine politischen Entscheidungen auf Bundesebene triffst?",
+        reflexionKey: "ch12_d_reflexion"
+      }
+    ];
+
+    const GG_CARD_ITEMS = [
+      { art: "Art. 1", title: "Menschenwürde", text: "Die Würde des Menschen ist unantastbar." },
+      { art: "Art. 2", title: "Freiheit, Leben und körperliche Unversehrtheit", text: "Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit …" },
+      { art: "Art. 3", title: "Gleichheit und Diskriminierungsschutz", text: "Alle Menschen sind vor dem Gesetz gleich." },
+      { art: "Art. 4", title: "Glaubens- und Gewissensfreiheit", text: "Die Freiheit des Glaubens, des Gewissens und die Freiheit des religiösen und weltanschaulichen Bekenntnisses sind unverletzlich." },
+      { art: "Art. 5", title: "Meinungs-, Presse-, Informations-, Kunst- und Wissenschaftsfreiheit", text: "Jeder hat das Recht, seine Meinung in Wort, Schrift und Bild frei zu äußern …" },
+      { art: "Art. 8", title: "Versammlungsfreiheit", text: "Alle Deutschen haben das Recht, sich ohne Anmeldung oder Erlaubnis friedlich und ohne Waffen zu versammeln." },
+      { art: "Art. 20", title: "Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat", text: "Die Bundesrepublik Deutschland ist ein demokratischer und sozialer Bundesstaat." },
+      { art: "Art. 21", title: "Parteien", text: "Die Parteien wirken bei der politischen Willensbildung des Volkes mit." },
+      { art: "Art. 38", title: "Wahlgrundsätze", text: "Die Abgeordneten des Deutschen Bundestages werden in allgemeiner, unmittelbarer, freier, gleicher und geheimer Wahl gewählt." },
+      { art: "Art. 79", title: "Verfassungsänderung / Ewigkeitsklausel", text: "Eine Änderung, durch welche die in Art. 1 und 20 niedergelegten Grundsätze berührt werden, ist unzulässig." }
+    ];
+
+    // Additional chapters list
+    const CHAPTERS = [
+      { id: "intro", num: "0", title: "Deckblatt & Einführung", subtitle: "So arbeitest du mit diesem Arbeitsheft", icon: "🎯", defaultUnlocked: true, render: renderIntroChapter },
+      ...LESSONS.map((l, idx) => ({
+        id: l.id,
+        num: l.num,
+        title: `${l.num}. ${l.title}`,
+        subtitle: l.goal,
+        icon: ["🏛️", "⚖️", "🤝", "⚖️", "🕊️", "📢", "🪧", "🛡️", "🗳️", "👨‍⚖️", "📜", "🧭"][idx],
+        defaultUnlocked: idx === 0,
+        render: () => renderLessonTemplate(l)
+      })),
+      { id: "ch13", num: "13", title: "13. Methoden, Portfolio & Kompass", subtitle: "Vier-Ecken, Bingo, 5-Karten-Portfolio & Kompass", icon: "🏆", defaultUnlocked: false, render: renderMethodenAndPortfolio }
+    ];
+
+    let appState = {
+      activeChapter: "intro",
+      fontSizeModifier: 0,
+      teacherMode: false,
+      showSolutions: false,
+      unlockedChapters: ["intro", "ch1"],
+      globalUnlockIndex: 1,
+      studentData: { docId: "", studentCode: "", firstName: "", lastName: "", schoolClass: "", year: "2026/2027", target: "", createdAt: "", lastUpdated: null },
+      answers: {},
+      scaffoldingUsage: {},
+      bingoState: {},
+      fourCorners: {},
+      scores: {},
+      totalScore: 0,
+      maxTotalScore: 0,
+      teacherComment: ""
+    };
+
+    const STORAGE_KEY = "gg_heft_klasse8_data_v12";
+
+    function normalizeCodePart(str) {
+      return (str || '')
+        .replace(/ä/gi, 'ae')
+        .replace(/ö/gi, 'oe')
+        .replace(/ü/gi, 'ue')
+        .replace(/ß/gi, 'ss')
+        .replace(/[^a-zA-Z0-9]/g, '');
+    }
+
+    function generateStudentCode(firstName, lastName) {
+      const cleanFirst = normalizeCodePart(firstName);
+      const cleanLast = normalizeCodePart(lastName);
+      if (!cleanFirst && !cleanLast) return '';
+      if (!cleanLast) return cleanFirst.slice(0, 4).toUpperCase();
+      if (!cleanFirst) return cleanLast.slice(0, 4).toUpperCase();
+      const code = (cleanFirst.slice(0, 1) + cleanLast.slice(0, 3)).toUpperCase();
+      return code.length >= 2 ? code : ((cleanFirst + cleanLast).slice(0, 4).toUpperCase() || 'SCHUELER');
+    }
+
+    function setCloudSyncBadge(state, text) {
+      const el = document.getElementById("cloudSyncBadge");
+      if (!el) return;
+      const styles = {
+        ok: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+        saving: "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800",
+        error: "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800",
+        local: "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700"
+      };
+      el.className = `hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium border ${styles[state] || styles.local}`;
+      el.textContent = text;
+    }
+
+    function trackScaffolding(boxId, title, isOpen) {
+      if (!isOpen) return;
+      if (!appState.scaffoldingUsage) appState.scaffoldingUsage = {};
+      const now = new Date().toISOString();
+      if (!appState.scaffoldingUsage[boxId]) {
+        appState.scaffoldingUsage[boxId] = { title: title || boxId, count: 0, firstOpened: now, lastOpened: now };
+      }
+      appState.scaffoldingUsage[boxId].count += 1;
+      appState.scaffoldingUsage[boxId].lastOpened = now;
+      saveState();
+    }
+
+    let listenersInitialized = false;
+    let studentDocUnsub = null;
+
+    async function ensureAuth() {
+      if (currentUser) return currentUser;
+      if (authReadyPromise) return authReadyPromise;
+      return null;
+    }
+
+    function initCloudAndAuth() {
+      if (authReadyPromise) return authReadyPromise;
+
+      authReadyPromise = (async () => {
+        try {
+          setCloudSyncBadge("saving", "☁️ Verbinde...");
+          const cfg = await loadFirebaseConfig();
+          const app = initializeApp(cfg);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          const userPromise = new Promise((resolve) => {
+            const unsub = onAuthStateChanged(auth, (user) => {
+              if (user) {
+                currentUser = user;
+                if (!listenersInitialized) {
+                  listenersInitialized = true;
+                  setupRealtimeListeners();
+                }
+                subscribeOwnStudentDoc();
+                setCloudSyncBadge("ok", appState.studentData?.studentCode ? "☁️ Verbunden" : "☁️ Bereit");
+                unsub();
+                resolve(user);
+              }
+            });
+          });
+
+          if (!auth.currentUser) {
+            if (initialAuthToken) await signInWithCustomToken(auth, initialAuthToken);
+            else await signInAnonymously(auth);
+          }
+          return await userPromise;
+        } catch (err) {
+          console.error("Firebase error:", err);
+          authReadyPromise = null;
+          setCloudSyncBadge("error", "⚠️ Cloud-Fehler");
+          return null;
+        }
+      })();
+      return authReadyPromise;
+    }
+
+    function subscribeOwnStudentDoc() {
+      if (studentDocUnsub) { studentDocUnsub(); studentDocUnsub = null; }
+      const code = (appState.studentData?.studentCode || '').trim().toUpperCase();
+      if (!currentUser || !db || !code) return;
+
+      studentDocUnsub = onSnapshot(doc(db, 'submissions', code), (snap) => {
+        if (!snap.exists()) return;
+        const remote = snap.data();
+        let updatedGrade = false;
+        if (remote.scores && JSON.stringify(remote.scores) !== JSON.stringify(appState.scores || {})) {
+          appState.scores = remote.scores;
+          updatedGrade = true;
+        }
+        if (typeof remote.totalScore === 'number' && remote.totalScore !== appState.totalScore) {
+          appState.totalScore = remote.totalScore;
+          updatedGrade = true;
+        }
+        if (typeof remote.maxTotalScore === 'number' && remote.maxTotalScore !== appState.maxTotalScore) {
+          appState.maxTotalScore = remote.maxTotalScore;
+          updatedGrade = true;
+        }
+        if (typeof remote.teacherComment === 'string' && remote.teacherComment !== (appState.teacherComment || '')) {
+          appState.teacherComment = remote.teacherComment;
+          updatedGrade = true;
+        }
+        if (updatedGrade) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+          updateHeaderStudent();
+          renderActiveChapter();
+        }
+      }, () => {});
+    }
+
+    function setupRealtimeListeners() {
+      if (!currentUser || !db) return;
+      const configDocRef = doc(db, 'settings', 'classConfig');
+      onSnapshot(configDocRef, (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof data.globalUnlockIndex === 'number') {
+            appState.globalUnlockIndex = data.globalUnlockIndex;
+            for (let i = 0; i <= data.globalUnlockIndex; i++) {
+              if (CHAPTERS[i] && !appState.unlockedChapters.includes(CHAPTERS[i].id)) {
+                appState.unlockedChapters.push(CHAPTERS[i].id);
+              }
+            }
+            renderSidebar();
+            renderTeacherRemoteButtons();
+          }
+        }
+      }, () => {});
+
+      const submissionsColRef = collection(db, 'submissions');
+      onSnapshot(submissionsColRef, (snap) => {
+        submissionsMap = {};
+        snap.forEach((d) => { submissionsMap[d.id] = d.data(); });
+        renderTeacherStudentTable();
+      }, (err) => {
+        console.error("Submissions listener error:", err);
+      });
+    }
+
+    let cloudSaveTimeout = null;
+    function syncStateToCloud(immediate = false) {
+      if (!currentUser || !db) return;
+      const fName = (appState.studentData.firstName || '').trim();
+      const lName = (appState.studentData.lastName || '').trim();
+      const sClass = (appState.studentData.schoolClass || '').trim() || 'Ohne Klasse';
+      const code = (appState.studentData.studentCode || '').trim().toUpperCase();
+      if ((!fName && !lName) || !code || !/^[A-Z0-9_-]{2,24}$/.test(code)) return;
+
+      const fullName = `${fName} ${lName}`.trim();
+      appState.studentData.studentCode = code;
+      appState.studentData.docId = code;
+
+      const writeNow = async () => {
+        try {
+          setCloudSyncBadge("saving", "☁️ Speichert...");
+          const now = new Date().toISOString();
+          if (!appState.studentData.createdAt) appState.studentData.createdAt = now;
+          const docRef = doc(db, 'submissions', code);
+          await setDoc(docRef, {
+            docId: code,
+            studentCode: code,
+            firstName: fName,
+            lastName: lName,
+            studentName: fullName,
+            schoolClass: sClass,
+            year: appState.studentData.year || "2026/2027",
+            answers: appState.answers || {},
+            scaffoldingUsage: appState.scaffoldingUsage || {},
+            bingoState: appState.bingoState || {},
+            fourCorners: appState.fourCorners || {},
+            unlockedChapters: appState.unlockedChapters || ["intro", "ch1"],
+            activeChapter: appState.activeChapter || "intro",
+            progressPercent: calculateProgressPercent(),
+            ownerUid: currentUser.uid,
+            createdAt: appState.studentData.createdAt,
+            lastUpdated: now
+          }, { merge: true });
+          setCloudSyncBadge("ok", "☁️ Gespeichert");
+        } catch (e) {
+          console.error("Sync error:", e);
+          setCloudSyncBadge("error", "⚠️ Speicherfehler");
+        }
+      };
+
+      clearTimeout(cloudSaveTimeout);
+      if (immediate) {
+        return writeNow();
+      }
+      cloudSaveTimeout = setTimeout(writeNow, 700);
+    }
+
+    function openStudentLoginModal(defaultTab = 'login') {
+      switchLoginTab(defaultTab);
+      openModal('studentLoginModal');
+      setTimeout(() => {
+        if (defaultTab === 'register') document.getElementById("regFirstName")?.focus();
+        else document.getElementById("inputStudentLoginCode")?.focus();
+      }, 120);
+    }
+
+    function switchLoginTab(tab) {
+      const isReg = tab === 'register';
+      const tabLogin = document.getElementById("tabLoginExisting");
+      const tabReg = document.getElementById("tabLoginRegister");
+      const panelLogin = document.getElementById("panelLoginExisting");
+      const panelReg = document.getElementById("panelLoginRegister");
+
+      if (tabLogin && tabReg) {
+        tabLogin.className = !isReg
+          ? "py-2 px-3 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 shadow-sm transition-all"
+          : "py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all";
+        tabReg.className = isReg
+          ? "py-2 px-3 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 shadow-sm transition-all"
+          : "py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all";
+      }
+      panelLogin?.classList.toggle("hidden", isReg);
+      panelReg?.classList.toggle("hidden", !isReg);
+    }
+
+    function updateRegPreviewCode() {
+      const f = document.getElementById("regFirstName")?.value || "";
+      const l = document.getElementById("regLastName")?.value || "";
+      const preview = generateStudentCode(f, l);
+      const box = document.getElementById("regPreviewBox");
+      const codeText = document.getElementById("regPreviewCodeText");
+      if (box && codeText) {
+        if (preview) {
+          codeText.innerText = preview;
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+        }
+      }
+    }
+
+    function applyLoadedStudentRecord(foundSub, fallbackCode = "") {
+      const code = (foundSub.studentCode || foundSub.docId || fallbackCode).toUpperCase().trim();
+      appState = {
+        ...appState,
+        studentData: {
+          docId: code,
+          studentCode: code,
+          firstName: foundSub.firstName || "",
+          lastName: foundSub.lastName || "",
+          schoolClass: foundSub.schoolClass || "",
+          year: foundSub.year || "2026/2027",
+          target: foundSub.target || "",
+          createdAt: foundSub.createdAt || foundSub.lastUpdated || new Date().toISOString()
+        },
+        answers: foundSub.answers || {},
+        scaffoldingUsage: foundSub.scaffoldingUsage || {},
+        bingoState: foundSub.bingoState || {},
+        fourCorners: foundSub.fourCorners || {},
+        scores: foundSub.scores || {},
+        totalScore: typeof foundSub.totalScore === 'number' ? foundSub.totalScore : 0,
+        maxTotalScore: typeof foundSub.maxTotalScore === 'number' ? foundSub.maxTotalScore : 0,
+        teacherComment: foundSub.teacherComment || "",
+        unlockedChapters: Array.from(new Set([...(appState.unlockedChapters || ["intro", "ch1"]), ...(foundSub.unlockedChapters || [])]))
+      };
+      autoUnlockFromAnswers();
+      if (foundSub.activeChapter && isChapterUnlocked(foundSub.activeChapter)) appState.activeChapter = foundSub.activeChapter;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      loadState();
+      renderSidebar();
+      renderActiveChapter();
+      updateOverallProgress();
+      subscribeOwnStudentDoc();
+    }
+
+    async function submitStudentCodeLogin() {
+      const codeInput = document.getElementById("inputStudentLoginCode");
+      const btn = document.getElementById("btnSubmitLoginCode");
+      const code = (codeInput?.value || "").trim().toUpperCase();
+      if (!code) { showToast("Bitte dein Kürzel eingeben.", "warning"); return; }
+
+      if (btn) { btn.disabled = true; btn.innerText = "Suche Stand..."; }
+      try {
+        await initCloudAndAuth();
+        let foundSub = null;
+        if (db && currentUser) {
+          const snap = await getDoc(doc(db, 'submissions', code));
+          if (snap.exists()) foundSub = snap.data();
+        }
+        if (!foundSub) {
+          foundSub = Object.values(submissionsMap).find(s => (s.studentCode || '').toUpperCase() === code) || null;
+        }
+        if (foundSub) {
+          applyLoadedStudentRecord(foundSub, code);
+          closeModal('studentLoginModal');
+          codeInput.value = "";
+          showToast(`🎉 Willkommen zurück, ${foundSub.firstName || foundSub.studentName}!`, "success");
+        } else {
+          showToast(`Kürzel „${code}“ nicht gefunden. Prüfe die Schreibweise oder lege ein neues Kürzel an.`, "warning");
+        }
+      } catch (err) {
+        console.error("Login error:", err);
+        showToast("Fehler bei der Anmeldung. Bitte erneut versuchen.", "warning");
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = "Stand laden & Weiterarbeiten ✨"; }
+      }
+    }
+
+    async function submitStudentRegistration() {
+      const fName = (document.getElementById("regFirstName")?.value || "").trim();
+      const lName = (document.getElementById("regLastName")?.value || "").trim();
+      const sClass = (document.getElementById("regSchoolClass")?.value || "").trim();
+      const sYear = (document.getElementById("regSchoolYear")?.value || "2026/2027").trim();
+      const btn = document.getElementById("btnSubmitRegister");
+
+      if (!fName || !lName) { showToast("Bitte Vor- und Nachnamen eingeben.", "warning"); return; }
+      if (!sClass) { showToast("Bitte deine Klasse auswählen.", "warning"); return; }
+
+      let baseCode = generateStudentCode(fName, lName);
+      if (!baseCode || baseCode.length < 2) { showToast("Bitte gültigen Namen eingeben.", "warning"); return; }
+
+      if (btn) { btn.disabled = true; btn.innerText = "Lege Kürzel an..."; }
+      try {
+        await initCloudAndAuth();
+        let finalCode = baseCode;
+        let existingDoc = null;
+
+        if (db && currentUser) {
+          let suffix = 1;
+          while (suffix < 50) {
+            const candidate = suffix === 1 ? baseCode : `${baseCode}${suffix}`;
+            const snap = await getDoc(doc(db, 'submissions', candidate));
+            if (!snap.exists()) {
+              finalCode = candidate;
+              break;
+            }
+            const d = snap.data();
+            const samePerson = (d.firstName || '').trim().toLowerCase() === fName.toLowerCase()
+              && (d.lastName || '').trim().toLowerCase() === lName.toLowerCase()
+              && (d.schoolClass || '').trim().toLowerCase() === sClass.toLowerCase();
+            if (samePerson) {
+              existingDoc = d;
+              finalCode = candidate;
+              break;
+            }
+            suffix += 1;
+          }
+        }
+
+        if (existingDoc) {
+          applyLoadedStudentRecord(existingDoc, finalCode);
+          closeModal('studentLoginModal');
+          showToast(`👋 Du bist bereits registriert! Stand für ${finalCode} wurde geladen.`, "success");
+        } else {
+          const now = new Date().toISOString();
+          appState.studentData = {
+            docId: finalCode,
+            studentCode: finalCode,
+            firstName: fName,
+            lastName: lName,
+            schoolClass: sClass,
+            year: sYear,
+            target: "",
+            createdAt: now,
+            lastUpdated: now
+          };
+          appState.scores = {};
+          appState.totalScore = 0;
+          appState.maxTotalScore = 0;
+          appState.teacherComment = "";
+          document.getElementById("inputStudentFirstName").value = fName;
+          document.getElementById("inputStudentLastName").value = lName;
+          document.getElementById("selectStudentClass").value = sClass;
+          document.getElementById("selectSchoolYear").value = sYear;
+          updateHeaderStudent();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+          await syncStateToCloud(true);
+          subscribeOwnStudentDoc();
+          closeModal('studentLoginModal');
+          document.getElementById("regFirstName").value = "";
+          document.getElementById("regLastName").value = "";
+          document.getElementById("regSchoolClass").value = "";
+          document.getElementById("regPreviewBox")?.classList.add("hidden");
+          const suffixNote = finalCode !== baseCode ? ` (${baseCode} war schon vergeben)` : '';
+          showToast(`🎉 Kürzel ${finalCode} erstellt${suffixNote}! Bitte gut merken.`, "success");
+        }
+      } catch (err) {
+        console.error("Registration error:", err);
+        showToast("Fehler beim Anlegen des Kürzels.", "warning");
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerText = "Kürzel anlegen & Starten 🚀"; }
+      }
+    }
+
+    function logoutStudent() {
+      clearTimeout(cloudSaveTimeout);
+      if (studentDocUnsub) { studentDocUnsub(); studentDocUnsub = null; }
+      localStorage.removeItem(STORAGE_KEY);
+      const preservedGlobalUnlock = appState.globalUnlockIndex || 1;
+      appState = {
+        activeChapter: "intro",
+        fontSizeModifier: appState.fontSizeModifier || 0,
+        teacherMode: appState.teacherMode || false,
+        showSolutions: appState.showSolutions || false,
+        unlockedChapters: ["intro", "ch1"],
+        globalUnlockIndex: preservedGlobalUnlock,
+        studentData: { docId: "", studentCode: "", firstName: "", lastName: "", schoolClass: "", year: "2026/2027", target: "", createdAt: "", lastUpdated: null },
+        answers: {},
+        scaffoldingUsage: {},
+        bingoState: {},
+        fourCorners: {},
+        scores: {},
+        totalScore: 0,
+        maxTotalScore: 0,
+        teacherComment: ""
+      };
+      for (let i = 0; i <= preservedGlobalUnlock; i++) {
+        if (CHAPTERS[i] && !appState.unlockedChapters.includes(CHAPTERS[i].id)) appState.unlockedChapters.push(CHAPTERS[i].id);
+      }
+      document.getElementById("inputStudentFirstName").value = "";
+      document.getElementById("inputStudentLastName").value = "";
+      document.getElementById("selectStudentClass").value = "";
+      document.getElementById("selectSchoolYear").value = "2026/2027";
+      updateHeaderStudent();
+      renderSidebar();
+      renderActiveChapter();
+      updateOverallProgress();
+      setCloudSyncBadge("ok", "☁️ Bereit");
+      showToast("🚪 Abgemeldet – iPad ist bereit für die nächste Person.", "info");
+    }
+
+    async function copyTextToClipboard(text, label = "Code") {
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const el = document.createElement("textarea");
+          el.value = text;
+          document.body.appendChild(el);
+          el.select();
+          document.execCommand('copy');
+          document.body.removeChild(el);
+        }
+        showToast(`${label} ${text} kopiert! 📋`, "success");
+      } catch (e) {
+        showToast("Kopieren fehlgeschlagen.", "warning");
+      }
+    }
+
+    function copyStudentCode() {
+      const code = appState.studentData?.studentCode;
+      if (!code) { showToast("Bitte zuerst anmelden oder Namen eintragen.", "warning"); return; }
+      copyTextToClipboard(code, "Kürzel");
+    }
+
+    function autoResize(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      el.style.height = Math.max(el.scrollHeight, 60) + 'px';
+    }
+
+    function initAllTextareas() {
+      document.querySelectorAll('textarea.auto-expand').forEach(ta => autoResize(ta));
+    }
+
+    function prepareAndPrint() {
+      initAllTextareas();
+      window.print();
+    }
+
+    function initApp() {
+      loadState();
+      renderSidebar();
+      renderActiveChapter();
+      renderGlossar();
+      updateOverallProgress();
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      initCloudAndAuth();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        syncStateToCloud();
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = { ...appState, ...JSON.parse(saved) };
+          autoUnlockFromAnswers();
+        }
+        document.getElementById("inputStudentFirstName").value = appState.studentData?.firstName || "";
+        document.getElementById("inputStudentLastName").value = appState.studentData?.lastName || "";
+        document.getElementById("selectStudentClass").value = appState.studentData?.schoolClass || "";
+        document.getElementById("selectSchoolYear").value = appState.studentData?.year || "2026/2027";
+        updateHeaderStudent();
+      } catch (e) {}
+    }
+
+    function saveUserData() {
+      const fName = document.getElementById("inputStudentFirstName").value.trim();
+      const lName = document.getElementById("inputStudentLastName").value.trim();
+      const sClass = document.getElementById("selectStudentClass").value.trim();
+      const sYear = document.getElementById("selectSchoolYear").value || "2026/2027";
+      appState.studentData.firstName = fName;
+      appState.studentData.lastName = lName;
+      appState.studentData.schoolClass = sClass;
+      appState.studentData.year = sYear;
+
+      if ((fName || lName) && !appState.studentData.studentCode) {
+        const gen = generateStudentCode(fName, lName);
+        if (gen) appState.studentData.studentCode = gen;
+      }
+      if (appState.studentData.studentCode) {
+        appState.studentData.docId = appState.studentData.studentCode;
+      }
+      updateHeaderStudent();
+      saveState();
+      subscribeOwnStudentDoc();
+    }
+
+    function updateHeaderStudent() {
+      const el = document.getElementById("headerStudentName");
+      const codeEl = document.getElementById("displayStudentCode");
+      const btnCopy = document.getElementById("btnCopyOwnCode");
+      const btnQuickReg = document.getElementById("btnQuickRegister");
+      const btnHeaderLogout = document.getElementById("btnStudentLogout");
+      const btnSidebarLogout = document.getElementById("btnSidebarLogout");
+      const btnLoginLabel = document.getElementById("btnStudentLoginLabel");
+      const scoreBox = document.getElementById("sidebarStudentScoreBox");
+      const scoreVal = document.getElementById("sidebarStudentScoreValue");
+
+      const fName = (appState.studentData.firstName || '').trim();
+      const lName = (appState.studentData.lastName || '').trim();
+      const cls = (appState.studentData.schoolClass || '').trim();
+      const code = (appState.studentData?.studentCode || '').trim();
+      const fullName = `${fName} ${lName}`.trim();
+      const isLoggedIn = Boolean(code && fullName);
+
+      if (codeEl) codeEl.innerText = code || 'Nicht angemeldet';
+      btnCopy?.classList.toggle("hidden", !code);
+      btnQuickReg?.classList.toggle("hidden", isLoggedIn);
+      if (btnHeaderLogout) {
+        btnHeaderLogout.classList.toggle("hidden", !isLoggedIn);
+        btnHeaderLogout.classList.toggle("flex", isLoggedIn);
+      }
+      btnSidebarLogout?.classList.toggle("hidden", !isLoggedIn);
+      if (btnLoginLabel) btnLoginLabel.innerText = isLoggedIn ? code : "Login";
+
+      if (scoreBox && scoreVal) {
+        const hasGrades = (appState.maxTotalScore || 0) > 0 || Object.keys(appState.scores || {}).length > 0;
+        scoreBox.classList.toggle("hidden", !(isLoggedIn && hasGrades));
+        scoreVal.innerText = `${appState.totalScore || 0} / ${appState.maxTotalScore || 0} Pkt.`;
+      }
+
+      if (fullName) {
+        el.innerHTML = `<strong>${escapeHTML(fullName)}</strong> ${cls ? `<span class="px-1.5 py-0.5 ml-1 bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 rounded font-mono font-bold text-[10px]">${escapeHTML(cls)}</span>` : ''} ${code ? `<span class="font-mono text-[10px] text-indigo-500 font-bold ml-1">(${escapeHTML(code)})</span>` : ''}`;
+      } else {
+        el.innerHTML = `<i>Nicht angemeldet</i>`;
+      }
+    }
+
+    function handleFieldChange(fieldKey, value, el = null) {
+      appState.answers[fieldKey] = value;
+      saveState();
+      updateOverallProgress();
+      if (el) autoResize(el);
+    }
+
+    function changeFontSize(delta) {
+      appState.fontSizeModifier = Math.max(-2, Math.min(4, appState.fontSizeModifier + delta));
+      document.getElementById("contentRoot").style.fontSize = `${1 + appState.fontSizeModifier * 0.08}rem`;
+      saveState();
+      setTimeout(initAllTextareas, 50);
+    }
+
+    function toggleDarkMode() {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.theme = 'light';
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.theme = 'dark';
+      }
+    }
+
+    function autoUnlockFromAnswers() {
+      if (!appState.unlockedChapters) appState.unlockedChapters = ["intro", "ch1"];
+      const answerKeys = Object.keys(appState.answers || {});
+      let highestChapterIndex = 0;
+      CHAPTERS.forEach((ch, idx) => {
+        if (appState.unlockedChapters.includes(ch.id)) highestChapterIndex = Math.max(highestChapterIndex, idx);
+        if (answerKeys.some(k => k.startsWith(ch.id + '_') && appState.answers[k]?.trim().length > 0)) {
+          highestChapterIndex = Math.max(highestChapterIndex, idx);
+        }
+      });
+      for (let i = 0; i <= highestChapterIndex; i++) {
+        if (!appState.unlockedChapters.includes(CHAPTERS[i].id)) appState.unlockedChapters.push(CHAPTERS[i].id);
+      }
+      if (!isChapterUnlocked(appState.activeChapter)) appState.activeChapter = CHAPTERS[highestChapterIndex].id;
+    }
+
+    function openUnlockModal() {
+      openModal('unlockModal');
+      setTimeout(() => document.getElementById("chapterCodeInput").focus(), 150);
+    }
+
+    function submitUnlockCode() {
+      const input = document.getElementById("chapterCodeInput");
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+      processCode(code, true);
+      input.value = "";
+      closeModal('unlockModal');
+    }
+
+    function processCode(code, showFeedback = true) {
+      if (code === "ALLEFREI" || code === "ALL" || code === "MASTER") {
+        CHAPTERS.forEach(c => { if (!appState.unlockedChapters.includes(c.id)) appState.unlockedChapters.push(c.id); });
+        saveState();
+        renderSidebar();
+        if (showFeedback) showToast("🎉 Alle Kapitel freigeschaltet!", "success");
+        return;
+      }
+      const targetChapterId = UNLOCK_CODES[code];
+      if (targetChapterId) {
+        const targetIndex = CHAPTERS.findIndex(c => c.id === targetChapterId);
+        for (let i = 0; i <= targetIndex; i++) {
+          if (!appState.unlockedChapters.includes(CHAPTERS[i].id)) appState.unlockedChapters.push(CHAPTERS[i].id);
+        }
+        saveState();
+        renderSidebar();
+        setActiveChapter(targetChapterId);
+        if (showFeedback) showToast(`✨ Freigeschaltet: ${CHAPTERS[targetIndex].title}`, "success");
+      } else if (showFeedback) {
+        showToast("Ungültiger Code.", "warning");
+      }
+    }
+
+    function isChapterUnlocked(chId) {
+      if (appState.teacherMode) return true;
+      if (appState.unlockedChapters?.includes(chId)) return true;
+      const chIndex = CHAPTERS.findIndex(c => c.id === chId);
+      if (chIndex <= appState.globalUnlockIndex) return true;
+      const ch = CHAPTERS.find(c => c.id === chId);
+      return ch ? !!ch.defaultUnlocked : false;
+    }
+
+    function calculateProgressPercent() {
+      const answeredCount = Object.keys(appState.answers || {}).filter(k => {
+        const val = String(appState.answers[k] || '').trim();
+        return val === 'true' || val.length > 2;
+      }).length;
+      const bingoCount = Object.values(appState.bingoState || {}).filter(Boolean).length;
+      const cornerCount = Object.keys(appState.fourCorners || {}).length;
+      return Math.min(100, Math.round(((answeredCount + bingoCount + cornerCount) / 45) * 100));
+    }
+
+    function updateOverallProgress() {
+      const percent = calculateProgressPercent();
+      const bar = document.getElementById("overallProgressBar");
+      const text = document.getElementById("overallProgressPercent");
+      if (bar && text) { bar.style.width = `${percent}%`; text.innerText = `${percent}%`; }
+    }
+
+    function exportWorkbookJSON() {
+      const fName = (appState.studentData.firstName || '').trim();
+      const lName = (appState.studentData.lastName || '').trim();
+      const sClass = (appState.studentData.schoolClass || '8').trim();
+      const filename = `Grundgesetz_${sClass}_${lName}_${fName}.json`;
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", filename);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Backup heruntergeladen! 💾", "success");
+    }
+
+    function importWorkbookJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          appState = {
+            ...appState, ...imported,
+            studentData: { ...appState.studentData, ...(imported.studentData || {}) },
+            answers: { ...appState.answers, ...(imported.answers || {}) },
+            scaffoldingUsage: { ...(appState.scaffoldingUsage || {}), ...(imported.scaffoldingUsage || {}) },
+            bingoState: { ...appState.bingoState, ...(imported.bingoState || {}) },
+            fourCorners: { ...appState.fourCorners, ...(imported.fourCorners || {}) },
+            unlockedChapters: Array.from(new Set([...(appState.unlockedChapters || []), ...(imported.unlockedChapters || [])]))
+          };
+          autoUnlockFromAnswers();
+          if (imported.activeChapter && isChapterUnlocked(imported.activeChapter)) appState.activeChapter = imported.activeChapter;
+          saveState();
+          initApp();
+          closeModal('backupModal');
+          showToast(`🎉 Stand erfolgreich geladen!`, "success");
+        } catch (err) { showToast("Fehler beim Lesen der Datei.", "warning"); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetWorkbook() {
+      logoutStudent();
+      closeModal('backupModal');
+      showToast("Arbeitsheft wurde zurückgesetzt.", "info");
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = `px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg backdrop-blur flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 ${
+        type === "success" ? "bg-emerald-600 text-white" : type === "warning" ? "bg-amber-600 text-white" : "bg-slate-800 text-white"
+      }`;
+      toast.innerHTML = `<span>${escapeHTML(msg)}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove("translate-y-2", "opacity-0"));
+      setTimeout(() => { toast.classList.add("opacity-0", "translate-y-2"); setTimeout(() => toast.remove(), 300); }, 3000);
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById("navLinksContainer");
+      container.innerHTML = "";
+      CHAPTERS.forEach((ch) => {
+        const unlocked = isChapterUnlocked(ch.id);
+        const isActive = appState.activeChapter === ch.id;
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition-all touch-target ${
+          isActive ? "bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-bold border border-brand-200 dark:border-brand-800" 
+          : !unlocked ? "opacity-60 text-slate-400 bg-slate-50 dark:bg-slate-900/40" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60"
+        }`;
+        btn.onclick = () => {
+          if (!unlocked) { openUnlockModal(); return; }
+          setActiveChapter(ch.id);
+          if (window.innerWidth < 768) toggleSidebar();
+        };
+        btn.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">${unlocked ? ch.icon : '🔒'}</span>
+            <div class="truncate">
+              <span class="block truncate">${ch.title}</span>
+              <span class="text-[10px] ${unlocked ? 'text-slate-400' : 'text-amber-500 font-semibold'} block truncate">${unlocked ? ch.subtitle : 'Gesperrt'}</span>
+            </div>
+          </div>
+          ${!unlocked ? '<span class="text-[10px] bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 px-1 py-0.5 rounded font-mono">Code</span>' : ''}
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function setActiveChapter(chId) {
+      if (!isChapterUnlocked(chId)) { openUnlockModal(); return; }
+      appState.activeChapter = chId;
+      saveState();
+      renderSidebar();
+      renderActiveChapter();
+      document.getElementById("mainScrollContainer").scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("-translate-x-full");
+      document.getElementById("sidebarOverlay").classList.toggle("hidden");
+    }
+    document.getElementById("btnToggleSidebar").addEventListener("click", toggleSidebar);
+
+    function renderScaffoldingBox(title, starters, wordBank = [], boxId = "general") {
+      return `
+        <div class="no-print mt-2.5 p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 text-xs">
+          <details class="cursor-pointer" ontoggle="trackScaffolding('${boxId}', '${escapeHTML(title)}', this.open)">
+            <summary class="font-semibold text-amber-900 dark:text-amber-300 flex items-center gap-1.5 select-none">
+              <span>💡 Formulierungshilfen & Wortspeicher anzeigen</span>
+            </summary>
+            <div class="mt-2.5 pt-2 border-t border-amber-200 dark:border-amber-900/30 space-y-2 text-slate-700 dark:text-slate-300">
+              <div>
+                <strong class="text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-400 block mb-1">Satzanfänge:</strong>
+                <ul class="list-disc list-inside space-y-0.5 text-xs">
+                  ${starters.map(s => `<li>„${escapeHTML(s)}“</li>`).join('')}
+                </ul>
+              </div>
+              ${wordBank.length > 0 ? `
+                <div class="pt-1">
+                  <strong class="text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-400 block mb-1">Wortspeicher:</strong>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${wordBank.map(w => `<span class="px-2 py-0.5 bg-white dark:bg-slate-900 rounded-md border border-amber-300 dark:border-amber-800 text-[11px] font-mono">${escapeHTML(w)}</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function renderTeacherSolution(solutionText) {
+      if (!appState.showSolutions && !appState.teacherMode) return '';
+      return `
+        <div class="mt-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-900 dark:text-emerald-200">
+          <div class="flex items-center gap-1.5 font-bold mb-1">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Erwartungshorizont / Lösungshinweis:</span>
+          </div>
+          <p class="leading-relaxed whitespace-pre-line">${escapeHTML(solutionText)}</p>
+        </div>
+      `;
+    }
+
+    function renderStudentGradeBanner(chapterId) {
+      const g = appState.scores?.[chapterId];
+      if (!g || (g.points === undefined && !g.comment)) return '';
+      const pts = g.points !== undefined && g.points !== '' ? g.points : '—';
+      const maxPts = g.maxPoints !== undefined && g.maxPoints !== '' ? g.maxPoints : 10;
+      return `
+        <div class="no-print p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-base">⭐</span>
+            <div>
+              <strong class="text-emerald-900 dark:text-emerald-200">Lehrkraft-Bewertung für dieses Kapitel:</strong>
+              ${g.comment ? `<p class="text-emerald-800 dark:text-emerald-300 mt-0.5">${escapeHTML(g.comment)}</p>` : ''}
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 font-mono font-extrabold text-emerald-700 dark:text-emerald-300 shrink-0">${pts} / ${maxPts} Pkt.</span>
+        </div>
+      `;
+    }
+
+    // ================= CHAPTER RENDERERS =================
+
+    // Deckblatt & Einführung (PDF S. 1–2)
+    function renderIntroChapter() {
+      return `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-br from-brand-600 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+            <div class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">Sozialkunde · Klasse 8 · Thüringen</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">ARBEITSHEFT</h2>
+            <p class="text-indigo-100 mt-1 text-base sm:text-lg font-semibold">Das Grundgesetz – Demokratie, Freiheit und Rechte</p>
+            <p class="text-indigo-100/90 mt-2 text-xs sm:text-sm max-w-2xl leading-relaxed">Sozialkunde · Klasse 8</p>
+          </div>
+
+          ${renderStudentGradeBanner('intro')}
+
+          ${appState.teacherComment ? `
+            <div class="no-print p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs">
+              <strong class="text-indigo-900 dark:text-indigo-200 block mb-1">💬 Gesamtrückmeldung deiner Lehrkraft (${appState.totalScore || 0} / ${appState.maxTotalScore || 0} Punkte):</strong>
+              <p class="text-slate-700 dark:text-slate-300 whitespace-pre-line">${escapeHTML(appState.teacherComment)}</p>
+            </div>
+          ` : ''}
+
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-base flex items-center gap-2 text-brand-600 dark:text-brand-400">
+              <span>🎯 So arbeitest du mit diesem Arbeitsheft</span>
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Du lernst nicht nur Artikel auswendig. Du sollst prüfen, vergleichen, hinterfragen, argumentieren und deine eigene Meinung begründen. Besonders wichtig sind die Fragen: Was bedeutet ein Grundrecht im Alltag? Welche Grenzen gibt es? Welche Interessen stehen sich gegenüber? Ist eine Entscheidung gerecht?
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-slate-700 dark:text-slate-300 pt-1">
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border dark:border-slate-700">
+                <strong>🧠 Wissen</strong> – wichtige Begriffe und Artikel verstehen
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border dark:border-slate-700">
+                <strong>🔍 Kritisch prüfen</strong> – Aussagen und Fälle untersuchen
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border dark:border-slate-700">
+                <strong>⚖️ Abwägen</strong> – unterschiedliche Interessen berücksichtigen
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border dark:border-slate-700">
+                <strong>💬 Begründen</strong> – Argumente entwickeln und auf Gegenargumente eingehen
+              </div>
+              <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border dark:border-slate-700 sm:col-span-2 lg:col-span-2">
+                <strong>💎 Reflektieren</strong> – eigene Sichtweisen überprüfen
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400 italic bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+              Die verwendeten Artikel orientieren sich an der aktuellen amtlichen Fassung des Grundgesetzes. Die aktuelle Fassung wurde zuletzt durch das Gesetz vom 22. März 2025 geändert.
+            </p>
+
+            <div class="pt-4 border-t dark:border-slate-800">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Mein persönliches Ziel für diese Einheit:
+              </label>
+              <textarea 
+                class="auto-expand w-full text-sm p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" 
+                placeholder="Was möchtest du in dieser Einheit über das Grundgesetz und unsere Demokratie verstehen lernen?" 
+                oninput="handleFieldChange('intro_personal_goal', this.value, this)"
+              >${escapeHTML(appState.answers['intro_personal_goal'] || '')}</textarea>
+              ${renderScaffoldingBox("Lernziel formulieren", ["Ich möchte in diesem Schulhalbjahr verstehen, wie...", "Besonders wichtig ist mir zu lernen, welche Grenzen..."], ["Grundrechte", "Demokratie", "Freiheit", "Rechtsstaat"], "intro_goal")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Generic Lesson Renderer (Chapters 1 to 12)
+    function renderLessonTemplate(lesson) {
+      return `
+        <div class="space-y-6">
+          <!-- Lesson Header -->
+          <div class="border-b dark:border-slate-800 pb-3">
+            <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Kapitel ${lesson.num}</span>
+            <h2 class="text-xl sm:text-2xl font-bold">${lesson.num}. ${lesson.title}</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"><strong>Kompetenzziel:</strong> ${lesson.goal}</p>
+          </div>
+
+          ${renderStudentGradeBanner(lesson.id)}
+
+          ${lesson.articleRef ? `
+            <div class="p-3 bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 rounded-r-xl text-xs sm:text-sm italic text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">
+              ${escapeHTML(lesson.articleRef)}
+            </div>
+          ` : ''}
+
+          <!-- A - Wissen & Verstehen -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm sm:text-base flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+              <span>A • Wissen & Verstehen</span>
+            </h3>
+            
+            <div class="space-y-4">
+              ${lesson.wissen.map((w, wIdx) => {
+                if (w.type === "checkbox") {
+                  const isChecked = !!appState.answers[w.key];
+                  return `
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 cursor-pointer">
+                      <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="handleFieldChange('${w.key}', this.checked ? 'true' : '')" class="w-4 h-4 text-indigo-600 rounded">
+                      <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">${w.q}</span>
+                    </label>
+                  `;
+                }
+                return `
+                  <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">${w.q}</label>
+                    <textarea 
+                      class="auto-expand w-full text-sm p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" 
+                      placeholder="${w.placeholder || 'Deine Erklärung...'}" 
+                      oninput="handleFieldChange('${w.key}', this.value, this)"
+                    >${escapeHTML(appState.answers[w.key] || '')}</textarea>
+                    ${w.starters ? renderScaffoldingBox("Formulierungshilfe", w.starters, w.words || [], `${lesson.id}_w_${wIdx}`) : ''}
+                    ${w.solution ? renderTeacherSolution(w.solution) : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- B - Kurz-Check -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-sm sm:text-base flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+              <span>B • Kurz-Check</span>
+            </h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Schreibe einen Satz: ${lesson.kurzCheck}</p>
+            <input 
+              type="text" 
+              class="w-full text-xs p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" 
+              placeholder="Meine Kernaussage..." 
+              oninput="handleFieldChange('${lesson.id}_b_kurzcheck', this.value)" 
+              value="${escapeHTML(appState.answers[`${lesson.id}_b_kurzcheck`] || '')}"
+            >
+          </div>
+
+          <!-- C - Anwenden, Spielen, Diskutieren -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-sm sm:text-base flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+              <span>C • Anwenden, Spielen, Diskutieren</span>
+            </h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${lesson.anwenden}</p>
+            <textarea 
+              class="auto-expand w-full text-sm p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" 
+              placeholder="Ergebnisse / Notizen eintragen..." 
+              oninput="handleFieldChange('${lesson.anwendenKey}', this.value, this)"
+            >${escapeHTML(appState.answers[lesson.anwendenKey] || '')}</textarea>
+            ${lesson.anwendenSolution ? renderTeacherSolution(lesson.anwendenSolution) : ''}
+          </div>
+
+          <!-- D - Reflexion & kritisches Hinterfragen -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-sm sm:text-base flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+              <span>D • Reflexion & kritisches Hinterfragen</span>
+            </h3>
+            <p class="text-xs text-slate-700 dark:text-slate-300 font-semibold">${lesson.reflexion}</p>
+            <textarea 
+              class="auto-expand w-full text-sm p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" 
+              placeholder="Meine Antwort..." 
+              oninput="handleFieldChange('${lesson.reflexionKey}', this.value, this)"
+            >${escapeHTML(appState.answers[lesson.reflexionKey] || '')}</textarea>
+          </div>
+
+          <!-- E - Exit-Ticket -->
+          <div class="p-4 bg-indigo-50/70 dark:bg-indigo-950/40 rounded-2xl border border-indigo-200 dark:border-indigo-800 space-y-3">
+            <h4 class="font-bold text-xs text-indigo-900 dark:text-indigo-300 flex items-center gap-1.5">
+              <span>🎫 E • Exit-Ticket</span>
+            </h4>
+            <div class="space-y-2">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">Heute habe ich verstanden:</label>
+                <input 
+                  type="text" 
+                  class="w-full text-xs p-2.5 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 focus:outline-none" 
+                  placeholder="Meine Haupterkenntnis..." 
+                  oninput="handleFieldChange('${lesson.id}_exit_verstanden', this.value)" 
+                  value="${escapeHTML(appState.answers[`${lesson.id}_exit_verstanden`] || '')}"
+                >
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">Eine Sache, die ich noch hinterfragen möchte:</label>
+                <input 
+                  type="text" 
+                  class="w-full text-xs p-2.5 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 focus:outline-none" 
+                  placeholder="Meine offene Frage..." 
+                  oninput="handleFieldChange('${lesson.id}_exit_frage', this.value)" 
+                  value="${escapeHTML(appState.answers[`${lesson.id}_exit_frage`] || '')}"
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Additional Chapter 13 (Methodenkarten, Portfolio & Kompass — PDF S. 16–20)
+    const KOMPASS_ITEMS = [
+      { key: "kompass_1", label: "Menschenwürde", solution: "Art. 1" },
+      { key: "kompass_2", label: "Freiheit / körperliche Unversehrtheit", solution: "Art. 2" },
+      { key: "kompass_3", label: "Gleichheit", solution: "Art. 3" },
+      { key: "kompass_4", label: "Glaubens- und Gewissensfreiheit", solution: "Art. 4" },
+      { key: "kompass_5", label: "Meinungsfreiheit", solution: "Art. 5" },
+      { key: "kompass_6", label: "Versammlungsfreiheit", solution: "Art. 8" },
+      { key: "kompass_7", label: "Demokratie / Rechtsstaat / Sozialstaat", solution: "Art. 20" },
+      { key: "kompass_8", label: "Parteien", solution: "Art. 21" },
+      { key: "kompass_9", label: "Wahlen", solution: "Art. 38" },
+      { key: "kompass_10", label: "Verfassungsänderung", solution: "Art. 79" }
+    ];
+    const KOMPASS_ARTICLES = ["Art. 1", "Art. 2", "Art. 3", "Art. 4", "Art. 5", "Art. 8", "Art. 20", "Art. 21", "Art. 38", "Art. 79"];
+
+    function renderMethodenAndPortfolio() {
+      const bingoItems = [
+        "kann Art. 1 erklären",
+        "nennt ein Beispiel für Diskriminierung",
+        "kann Demokratie erklären",
+        "kennt den Begriff Rechtsstaat",
+        "nennt eine Grenze der Meinungsfreiheit",
+        "kennt Art. 20",
+        "nennt einen Grundrechtskonflikt",
+        "erklärt einen Wahlgrundsatz",
+        "nennt einen Grund für Demonstrationen"
+      ];
+
+      return `
+        <div class="space-y-6">
+          <div class="border-b dark:border-slate-800 pb-3">
+            <span class="text-xs font-bold text-brand-600 uppercase tracking-wider">Methoden, Portfolio &amp; Abschluss</span>
+            <h2 class="text-xl sm:text-2xl font-bold">Spiel- und Methodenkarten, Portfolio &amp; Grundgesetz-Kompass</h2>
+            <p class="text-xs text-slate-500">Seiten 16–20 des Arbeitsheftes: Grundrechte-Detektiv, Vier-Ecken-Methode, Mini-Gericht, Bingo, 5-Karten-Portfolio und Kompass.</p>
+          </div>
+
+          ${renderStudentGradeBanner('ch13')}
+
+          <!-- Grundrechte-Detektiv (PDF S. 16) -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-sm sm:text-base">🔎 Grundrechte-Detektiv</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Ziehe eine Fallkarte. Bestimme den passenden Grundrechtsartikel. Unterstreiche im Fall die Textstelle, die dich auf den Artikel bringt, und begründe deine Entscheidung mit mindestens zwei Argumenten.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" placeholder="Fallkarte / Thema..." class="text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('detektiv_fall', this.value)" value="${escapeHTML(appState.answers['detektiv_fall'] || '')}">
+              <input type="text" placeholder="Passender Grundrechtsartikel (z. B. Art. 5)..." class="text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('detektiv_artikel', this.value)" value="${escapeHTML(appState.answers['detektiv_artikel'] || '')}">
+            </div>
+            <input type="text" placeholder="Entscheidende Textstelle im Fall..." class="w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('detektiv_textstelle', this.value)" value="${escapeHTML(appState.answers['detektiv_textstelle'] || '')}">
+            <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" placeholder="Begründung mit mindestens zwei Argumenten..." oninput="handleFieldChange('detektiv_begruendung', this.value, this)">${escapeHTML(appState.answers['detektiv_begruendung'] || '')}</textarea>
+          </div>
+
+          <!-- Vier-Ecken-Methode (PDF S. 16) -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm sm:text-base">🚶 Vier-Ecken-Methode</h3>
+            <p class="text-xs text-slate-500">Ecken: STIMME ZU · EHER ZU · EHER NICHT · STIMME NICHT ZU. Stelle dich zu einer Ecke. Nenne zuerst dein Argument, höre dann ein Gegenargument und entscheide, ob du deine Position beibehältst.</p>
+            
+            <div class="space-y-3">
+              ${[
+                { id: "ve1", text: "„Eine Mehrheit darf alles entscheiden.“" },
+                { id: "ve2", text: "„Ich darf alles sagen, was ich denke.“" },
+                { id: "ve3", text: "„Wer anders denkt, muss trotzdem respektiert werden.“" },
+                { id: "ve4", text: "„Regeln schränken Freiheit ein und sind deshalb schlecht.“" }
+              ].map(st => `
+                <div class="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border dark:border-slate-700 space-y-2">
+                  <div class="font-semibold text-xs text-slate-800 dark:text-slate-200">${st.text}</div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-[11px]">
+                    ${["STIMME ZU", "EHER ZU", "EHER NICHT", "STIMME NICHT ZU"].map(opt => `
+                      <button onclick="setFourCornerOpt('${st.id}', '${opt}')" class="p-1.5 rounded-lg border transition-all ${appState.fourCorners?.[st.id] === opt ? 'bg-indigo-600 text-white font-bold' : 'bg-white dark:bg-slate-900 hover:bg-slate-100'}">${opt}</button>
+                    `).join('')}
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                    <input type="text" placeholder="Mein Argument..." class="text-[11px] p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" value="${escapeHTML(appState.answers[`${st.id}_arg`] || '')}" oninput="handleFieldChange('${st.id}_arg', this.value)">
+                    <input type="text" placeholder="Gehörtes Gegenargument..." class="text-[11px] p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" value="${escapeHTML(appState.answers[`${st.id}_gegen`] || '')}" oninput="handleFieldChange('${st.id}_gegen', this.value)">
+                    <input type="text" placeholder="Position beibehalten? Warum?" class="text-[11px] p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" value="${escapeHTML(appState.answers[`${st.id}_entscheidung`] || '')}" oninput="handleFieldChange('${st.id}_entscheidung', this.value)">
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Mini-Gericht (PDF S. 16) -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <h3 class="font-bold text-sm sm:text-base">⚖️ Mini-Gericht</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Rollen: Richterteam, Klägerseite, Beklagtenseite, Beobachter. Jede Seite nennt betroffene Rechte, Interessen, drei Argumente und mindestens ein Gegenargument. Das Richterteam begründet sein Urteil.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select class="text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" onchange="handleFieldChange('gericht_rolle', this.value)">
+                <option value="">-- Meine Rolle wählen --</option>
+                ${["Richterteam", "Klägerseite", "Beklagtenseite", "Beobachter"].map(r => `<option value="${r}" ${appState.answers['gericht_rolle'] === r ? 'selected' : ''}>${r}</option>`).join('')}
+              </select>
+              <input type="text" placeholder="Betroffene Rechte &amp; Interessen..." class="text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" value="${escapeHTML(appState.answers['gericht_rechte'] || '')}" oninput="handleFieldChange('gericht_rechte', this.value)">
+            </div>
+            <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" placeholder="Drei Argumente &amp; mindestens ein Gegenargument..." oninput="handleFieldChange('gericht_argumente', this.value, this)">${escapeHTML(appState.answers['gericht_argumente'] || '')}</textarea>
+            <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" placeholder="Begründetes Urteil des Richterteams..." oninput="handleFieldChange('gericht_urteil', this.value, this)">${escapeHTML(appState.answers['gericht_urteil'] || '')}</textarea>
+          </div>
+
+          <!-- Grundgesetz-Bingo (PDF S. 16) -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm sm:text-base">🎯 Grundgesetz-Bingo</h3>
+            <p class="text-xs text-slate-500">Finde Mitschülerinnen und Mitschüler, die einen Begriff erklären oder einen passenden Artikel nennen können. Eine Person darf höchstens zweimal unterschreiben.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+              ${bingoItems.map((item, idx) => `
+                <div class="p-2.5 rounded-xl border text-xs ${appState.bingoState?.[idx] ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300' : 'bg-slate-50 dark:bg-slate-800/60 dark:border-slate-700'}">
+                  <div class="flex items-start justify-between gap-1">
+                    <span class="font-medium">${item}</span>
+                    <input type="checkbox" ${appState.bingoState?.[idx] ? 'checked' : ''} onchange="toggleBingoItem(${idx}, this.checked)" class="w-4 h-4 text-emerald-600 rounded cursor-pointer shrink-0">
+                  </div>
+                  <input type="text" placeholder="Name..." class="mt-1.5 w-full text-[11px] p-1 rounded border dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none" value="${escapeHTML(appState.answers[`bingo_${idx}`] || '')}" oninput="handleFieldChange('bingo_${idx}', this.value)">
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Grundrechte-Portfolio (5 Karten, PDF S. 17–18) -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm sm:text-base">📂 Grundrechte-Portfolio</h3>
+            <p class="text-xs text-slate-500">Wähle fünf Artikel. Erstelle zu jedem eine Karte. Das Portfolio zeigt am Ende, ob du nicht nur Wissen wiedergeben, sondern auch anwenden und bewerten kannst.</p>
+
+            <div class="space-y-4">
+              ${[1, 2, 3, 4, 5].map(cNum => `
+                <div class="p-4 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2">
+                  <h4 class="font-bold text-xs text-indigo-700 dark:text-indigo-300">Karte ${cNum}</h4>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="text" placeholder="Artikel..." class="text-xs p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" oninput="handleFieldChange('port_${cNum}_art', this.value)" value="${escapeHTML(appState.answers[`port_${cNum}_art`] || '')}">
+                    <input type="text" placeholder="Schwerpunkt..." class="text-xs p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" oninput="handleFieldChange('port_${cNum}_focus', this.value)" value="${escapeHTML(appState.answers[`port_${cNum}_focus`] || '')}">
+                  </div>
+                  <textarea class="auto-expand w-full text-xs p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" placeholder="In meinen eigenen Worten..." oninput="handleFieldChange('port_${cNum}_words', this.value, this)">${escapeHTML(appState.answers[`port_${cNum}_words`] || '')}</textarea>
+                  <textarea class="auto-expand w-full text-xs p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" placeholder="Alltagsbeispiel..." oninput="handleFieldChange('port_${cNum}_example', this.value, this)">${escapeHTML(appState.answers[`port_${cNum}_example`] || '')}</textarea>
+                  <textarea class="auto-expand w-full text-xs p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" placeholder="Möglicher Konflikt / Grenze..." oninput="handleFieldChange('port_${cNum}_conflict', this.value, this)">${escapeHTML(appState.answers[`port_${cNum}_conflict`] || '')}</textarea>
+                  <textarea class="auto-expand w-full text-xs p-2 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900" placeholder="Meine begründete Bewertung..." oninput="handleFieldChange('port_${cNum}_eval', this.value, this)">${escapeHTML(appState.answers[`port_${cNum}_eval`] || '')}</textarea>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Abschluss: Mein Grundgesetz-Kompass (10-Artikel-Zuordnung, PDF S. 19) -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm sm:text-base">🧭 Abschluss: Mein Grundgesetz-Kompass</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Ordne zu: <span class="font-mono font-semibold">Art. 1 · Art. 2 · Art. 3 · Art. 4 · Art. 5 · Art. 8 · Art. 20 · Art. 21 · Art. 38 · Art. 79</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${KOMPASS_ITEMS.map(item => {
+                const selected = appState.answers[item.key] || '';
+                const showSol = appState.showSolutions || appState.teacherMode;
+                return `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <span class="text-xs font-medium text-slate-800 dark:text-slate-200">${item.label}:</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <select class="text-xs px-2 py-1.5 rounded-lg border dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold" onchange="handleFieldChange('${item.key}', this.value)">
+                        <option value="">Artikel ...</option>
+                        ${KOMPASS_ARTICLES.map(art => `<option value="${art}" ${selected === art ? 'selected' : ''}>${art}</option>`).join('')}
+                      </select>
+                      ${showSol ? `<span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">${item.solution}</span>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Kritischer Abschlusscheck, Persönliche Reflexion & Offene Frage (PDF S. 19–20) -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <h3 class="font-bold text-sm sm:text-base">🧐 Kritischer Abschlusscheck &amp; Meine persönliche Reflexion</h3>
+            
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">„Wenn eine Mehrheit etwas will, ist es automatisch demokratisch und gerecht.“ — Bewerte die Aussage und nenne mindestens ein Argument dafür und zwei dagegen:</label>
+                <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('final_check_1', this.value, this)">${escapeHTML(appState.answers['final_check_1'] || '')}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">„Grundrechte sind nur für Erwachsene wichtig.“ — Bewerte die Aussage und nenne mindestens ein Argument dafür und zwei dagegen:</label>
+                <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('final_check_2', this.value, this)">${escapeHTML(appState.answers['final_check_2'] || '')}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">„Meinungsfreiheit bedeutet, dass der Staat jede Äußerung erlauben muss.“ — Bewerte die Aussage und nenne mindestens ein Argument dafür und zwei dagegen:</label>
+                <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('final_check_3', this.value, this)">${escapeHTML(appState.answers['final_check_3'] || '')}</textarea>
+              </div>
+              <div class="pt-2 border-t dark:border-slate-800">
+                <label class="block text-xs font-bold text-brand-600 mb-1">Das Grundgesetz ist für mein Leben wichtig, weil …</label>
+                <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('final_refl_1', this.value, this)">${escapeHTML(appState.answers['final_refl_1'] || '')}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-brand-600 mb-1">Früher dachte ich über ein Grundrecht … Heute denke ich …, weil …</label>
+                <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('final_refl_2', this.value, this)">${escapeHTML(appState.answers['final_refl_2'] || '')}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-brand-600 mb-1">Eine Frage, die ich zum Grundgesetz noch untersuchen möchte:</label>
+                <textarea class="auto-expand w-full text-xs p-2.5 rounded-lg border dark:border-slate-700 bg-slate-50 dark:bg-slate-800" oninput="handleFieldChange('final_open_question', this.value, this)">${escapeHTML(appState.answers['final_open_question'] || '')}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setFourCornerOpt(statementId, opt) {
+      if (!appState.fourCorners) appState.fourCorners = {};
+      appState.fourCorners[statementId] = opt;
+      saveState();
+      renderActiveChapter();
+    }
+
+    function renderActiveChapter() {
+      const root = document.getElementById("contentRoot");
+      const current = CHAPTERS.find(c => c.id === appState.activeChapter) || CHAPTERS[0];
+      const idx = CHAPTERS.findIndex(c => c.id === current.id);
+      const prev = idx > 0 ? CHAPTERS[idx - 1] : null;
+      const next = idx < CHAPTERS.length - 1 ? CHAPTERS[idx + 1] : null;
+
+      let navButtons = `
+        <div class="no-print pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          ${prev ? `<button onclick="setActiveChapter('${prev.id}')" class="px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 rounded-xl text-xs font-medium">← Zurück: ${prev.title}</button>` : '<div></div>'}
+          ${next ? `<button onclick="setActiveChapter('${next.id}')" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow-md">Weiter: ${next.title} →</button>` : `<button onclick="prepareAndPrint()" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">🎉 PDF Drucken</button>`}
+        </div>
+      `;
+      root.innerHTML = current.render() + navButtons;
+      setTimeout(initAllTextareas, 50);
+    }
+
+    function toggleBingoItem(idx, checked) {
+      if (!appState.bingoState) appState.bingoState = {};
+      appState.bingoState[idx] = checked;
+      saveState();
+      renderActiveChapter();
+    }
+
+    function renderGlossar() {
+      const list = document.getElementById("glossarList");
+      list.innerHTML = `
+        <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-medium">
+          ⭐ Tipp: Markiere die Schwerpunktartikel in deinem Grundgesetz. Du wirst sie in mehreren Stunden wieder benötigen.
+        </div>
+      ` + GG_CARD_ITEMS.map(g => `
+        <div class="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between mb-0.5"><span class="font-bold text-brand-600 font-mono text-[11px]">${g.art}</span><span class="text-[10px] bg-slate-200 dark:bg-slate-700 px-1.5 py-0.5 rounded font-semibold">${g.title}</span></div>
+          <p class="text-slate-700 dark:text-slate-300 italic whitespace-pre-line leading-relaxed">${escapeHTML(g.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function verifyTeacherPin() {
+      const pin = document.getElementById("teacherPinInput").value;
+      if (pin === "lehrer8" || pin === "admin") {
+        appState.teacherMode = true;
+        document.getElementById("teacherAuthSection").classList.add("hidden");
+        document.getElementById("teacherDashboardSection").classList.remove("hidden");
+        document.getElementById("teacherBtnLabel").innerText = "Lehrer-Menü 🔓";
+        renderTeacherRemoteButtons();
+        renderTeacherStudentTable();
+        renderSidebar();
+        renderActiveChapter();
+      } else {
+        showToast("Falsches Passwort!", "warning");
+      }
+    }
+
+    function logoutTeacher() {
+      appState.teacherMode = false;
+      document.getElementById("teacherAuthSection").classList.remove("hidden");
+      document.getElementById("teacherDashboardSection").classList.add("hidden");
+      document.getElementById("teacherBtnLabel").innerText = "Lehrer";
+      closeModal('teacherModal');
+      renderSidebar();
+      renderActiveChapter();
+    }
+
+    function toggleSolutions(val) {
+      appState.showSolutions = val;
+      saveState();
+      renderActiveChapter();
+    }
+
+    function renderTeacherRemoteButtons() {
+      const container = document.getElementById("remoteUnlockButtonGroup");
+      if (!container) return;
+      container.innerHTML = CHAPTERS.map((ch, idx) => `
+        <button onclick="setGlobalUnlockLevel(${idx})" class="px-2 py-1 rounded-lg text-xs font-bold transition-all ${
+          appState.globalUnlockIndex === idx ? 'bg-indigo-600 text-white shadow' 
+          : idx <= appState.globalUnlockIndex ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-300' 
+          : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+        }">${idx === 0 ? 'Start' : 'Bis ' + idx}</button>
+      `).join('');
+    }
+
+    async function setGlobalUnlockLevel(index) {
+      appState.globalUnlockIndex = index;
+      renderTeacherRemoteButtons();
+      if (currentUser && db) {
+        try {
+          const configDocRef = doc(db, 'settings', 'classConfig');
+          await setDoc(configDocRef, { globalUnlockIndex: index, updatedAt: new Date().toISOString() }, { merge: true });
+          showToast(`Freigabe auf Kapitel ${index} gesetzt! 📡`, "success");
+        } catch (e) {
+          console.error(e);
+          showToast("Fehler beim Speichern der Kapitel-Freigabe.", "warning");
+        }
+      }
+    }
+
+    function setTeacherClassFilter(selectedClass) {
+      activeTeacherClassTab = selectedClass;
+      ['ALL', '8a', '8b', '8c'].forEach(t => {
+        const btn = document.getElementById(`tabFilter_${t}`);
+        if (btn) {
+          btn.className = t === selectedClass ? "px-3 py-1.5 rounded-lg font-bold text-xs bg-indigo-600 text-white shadow-sm" : "px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-300";
+        }
+      });
+      renderTeacherStudentTable();
+    }
+
+    function getFilteredTeacherSubmissions() {
+      const filterText = (document.getElementById("teacherSearchFilter")?.value || "").toLowerCase().trim();
+      const studentKeys = Object.keys(submissionsMap);
+      let filtered = studentKeys.map(k => ({ ...submissionsMap[k], _key: k })).filter(s => {
+        if (activeTeacherClassTab !== 'ALL' && (s.schoolClass || '').toLowerCase() !== activeTeacherClassTab.toLowerCase()) return false;
+        if (filterText) {
+          const combined = `${s.firstName || ''} ${s.lastName || ''} ${s.studentName || ''} ${s.schoolClass || ''} ${s.studentCode || ''}`.toLowerCase();
+          return combined.includes(filterText);
+        }
+        return true;
+      });
+      filtered.sort((a, b) => (`${a.lastName || ''} ${a.firstName || ''}`).localeCompare(`${b.lastName || ''} ${b.firstName || ''}`));
+      return filtered;
+    }
+
+    function renderTeacherStudentTable() {
+      const tbody = document.getElementById("teacherStudentTableBody");
+      const label = document.getElementById("liveStudentCountLabel");
+      if (!tbody) return;
+
+      const studentKeys = Object.keys(submissionsMap);
+      const countAll = studentKeys.length;
+      const count8a = studentKeys.filter(k => (submissionsMap[k]?.schoolClass || '').toLowerCase() === '8a').length;
+      const count8b = studentKeys.filter(k => (submissionsMap[k]?.schoolClass || '').toLowerCase() === '8b').length;
+      const count8c = studentKeys.filter(k => (submissionsMap[k]?.schoolClass || '').toLowerCase() === '8c').length;
+
+      document.getElementById("count_ALL").innerText = countAll;
+      document.getElementById("count_8a").innerText = count8a;
+      document.getElementById("count_8b").innerText = count8b;
+      document.getElementById("count_8c").innerText = count8c;
+      if (label) label.innerText = `${countAll} Schüler erfasst`;
+
+      if (studentKeys.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400 italic">Noch keine Schülerergebnisse empfangen...</td></tr>`;
+        return;
+      }
+
+      const filtered = getFilteredTeacherSubmissions();
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-4 text-center text-slate-400 italic">Keine Einträge gefunden.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(sub => {
+        const timeStr = sub.lastUpdated ? new Date(sub.lastUpdated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'K.A.';
+        const pct = sub.progressPercent || 0;
+        const displayName = sub.lastName && sub.firstName ? `<strong>${escapeHTML(sub.lastName)}</strong>, ${escapeHTML(sub.firstName)}` : escapeHTML(sub.studentName || 'Unbenannt');
+        const subDocId = sub.docId || sub._key;
+        const sCode = sub.studentCode || '—';
+        const scaffoldCount = sub.scaffoldingUsage ? Object.keys(sub.scaffoldingUsage).length : 0;
+        const hasScore = (sub.maxTotalScore || 0) > 0 || (sub.scores && Object.keys(sub.scores).length > 0);
+        const scoreBadge = hasScore
+          ? `<span class="font-mono font-bold text-[11px] px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200">${sub.totalScore || 0} / ${sub.maxTotalScore || 0}</span>`
+          : `<span class="text-slate-400 text-[11px]">Offen</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+            <td class="p-3 text-slate-800 dark:text-slate-100">${displayName}</td>
+            <td class="p-3 font-mono font-bold text-indigo-600 dark:text-indigo-400">${escapeHTML(sub.schoolClass || '—')}</td>
+            <td class="p-3">
+              <div class="inline-flex items-center gap-1">
+                <span class="inline-flex items-center gap-1 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 px-2 py-0.5 rounded-md font-mono text-xs font-bold">🔑 ${escapeHTML(sCode)}</span>
+                <button type="button" onclick="copyTextToClipboard('${escapeHTML(sCode)}', 'Kürzel')" class="px-1.5 py-0.5 text-[11px] font-semibold text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950 rounded transition" title="Kürzel kopieren">📋</button>
+              </div>
+            </td>
+            <td class="p-3">${scaffoldCount > 0 ? `<span class="font-bold text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800">💡 ${scaffoldCount}x</span>` : `<span class="text-slate-400 text-[11px]">0</span>`}</td>
+            <td class="p-3">
+              <div class="flex items-center gap-2">
+                <div class="w-16 bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden"><div class="bg-indigo-600 h-full" style="width: ${pct}%"></div></div>
+                <span class="font-bold text-[11px] text-indigo-600">${pct}%</span>
+              </div>
+            </td>
+            <td class="p-3">${scoreBadge}</td>
+            <td class="p-3 text-slate-400 text-[11px]">${timeStr} Uhr</td>
+            <td class="p-3 text-right">
+              <div class="flex items-center justify-end gap-1.5">
+                <button onclick="viewStudentDetails('${subDocId}')" class="px-2.5 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded font-medium text-xs">Bepunkten ✏️</button>
+                <button onclick="promptDeleteStudent('${subDocId}')" class="p-1 text-rose-600 hover:bg-rose-50 rounded" title="Löschen">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function getFieldLabelMap() {
+      const map = {
+        intro_personal_goal: "Mein persönliches Ziel für diese Einheit",
+        detektiv_fall: "Grundrechte-Detektiv: Fallkarte",
+        detektiv_artikel: "Grundrechte-Detektiv: Artikel",
+        detektiv_textstelle: "Grundrechte-Detektiv: Textstelle",
+        detektiv_begruendung: "Grundrechte-Detektiv: Begründung",
+        gericht_rolle: "Mini-Gericht: Rolle",
+        gericht_rechte: "Mini-Gericht: Betroffene Rechte",
+        gericht_argumente: "Mini-Gericht: Argumente & Gegenargument",
+        gericht_urteil: "Mini-Gericht: Urteil",
+        final_check_1: "Abschlusscheck 1 (Mehrheit)",
+        final_check_2: "Abschlusscheck 2 (Erwachsene)",
+        final_check_3: "Abschlusscheck 3 (Meinungsfreiheit)",
+        final_refl_1: "Reflexion: Das Grundgesetz ist für mein Leben wichtig, weil …",
+        final_refl_2: "Reflexion: Früher dachte ich … Heute denke ich …",
+        final_open_question: "Offene Frage zum Grundgesetz"
+      };
+      LESSONS.forEach(l => {
+        l.wissen.forEach(w => { map[w.key] = w.q; });
+        map[`${l.id}_b_kurzcheck`] = `B • Kurz-Check: ${l.kurzCheck}`;
+        map[l.anwendenKey] = `C • Anwenden: ${l.anwenden.slice(0, 90)}…`;
+        map[l.reflexionKey] = `D • Reflexion: ${l.reflexion}`;
+        map[`${l.id}_exit_verstanden`] = "E • Exit-Ticket: Heute habe ich verstanden";
+        map[`${l.id}_exit_frage`] = "E • Exit-Ticket: Noch hinterfragen";
+      });
+      KOMPASS_ITEMS.forEach(k => { map[k.key] = `Kompass: ${k.label}`; });
+      for (let i = 1; i <= 5; i++) {
+        map[`port_${i}_art`] = `Portfolio Karte ${i}: Artikel`;
+        map[`port_${i}_focus`] = `Portfolio Karte ${i}: Schwerpunkt`;
+        map[`port_${i}_words`] = `Portfolio Karte ${i}: In eigenen Worten`;
+        map[`port_${i}_example`] = `Portfolio Karte ${i}: Alltagsbeispiel`;
+        map[`port_${i}_conflict`] = `Portfolio Karte ${i}: Konflikt / Grenze`;
+        map[`port_${i}_eval`] = `Portfolio Karte ${i}: Begründete Bewertung`;
+      }
+      return map;
+    }
+
+    function getChapterKeyGroup(key) {
+      if (key.startsWith('intro_')) return 'intro';
+      const m = key.match(/^(ch\d+)_/);
+      if (m) return m[1];
+      return 'ch13';
+    }
+
+    function recalcDetailTotalScore() {
+      let sum = 0;
+      let maxSum = 0;
+      CHAPTERS.forEach(ch => {
+        const ptsEl = document.getElementById(`grade_pts_${ch.id}`);
+        const maxEl = document.getElementById(`grade_max_${ch.id}`);
+        const ptsVal = ptsEl?.value !== '' ? parseFloat(ptsEl.value) : NaN;
+        const maxVal = maxEl?.value !== '' ? parseFloat(maxEl.value) : 0;
+        if (!isNaN(ptsVal)) {
+          sum += ptsVal;
+          maxSum += isNaN(maxVal) ? 10 : maxVal;
+        }
+      });
+      const badge = document.getElementById("detailTotalScoreBadge");
+      if (badge) badge.innerText = `${Math.round(sum * 10) / 10} / ${Math.round(maxSum * 10) / 10} Pkt.`;
+    }
+
+    function viewStudentDetails(subDocId) {
+      const sub = submissionsMap[subDocId] || Object.values(submissionsMap).find(s => s.docId === subDocId || s.studentCode === subDocId);
+      if (!sub) return;
+      activeGradingDocId = sub.docId || sub.studentCode || subDocId;
+
+      const viewer = document.getElementById("studentDetailViewer");
+      document.getElementById("detailStudentHeader").innerText = `Ausarbeitung & Bepunktung: ${sub.studentName} (${sub.schoolClass}, ${sub.year || '2026/2027'}) • Kürzel: ${sub.studentCode || '—'}`;
+      document.getElementById("detailStudentMeta").innerText = `Fortschritt: ${sub.progressPercent || 0}% • Zuletzt aktiv: ${sub.lastUpdated ? new Date(sub.lastUpdated).toLocaleString() : '—'}`;
+      document.getElementById("detailTeacherComment").value = sub.teacherComment || '';
+
+      const scaffoldKeys = Object.keys(sub.scaffoldingUsage || {});
+      const scaffoldingDiv = document.getElementById("detailStudentScaffolding");
+      if (scaffoldKeys.length === 0) {
+        scaffoldingDiv.innerHTML = `<p class="italic text-slate-500">✨ Der Schüler hat alle Aufgaben bisher selbstständig gelöst.</p>`;
+      } else {
+        scaffoldingDiv.innerHTML = scaffoldKeys.map(k => {
+          const item = sub.scaffoldingUsage[k];
+          return `<div class="flex items-center justify-between p-1.5 bg-white dark:bg-slate-900 rounded border"><span>📌 ${escapeHTML(item.title || k)}</span><span class="font-mono font-bold">${item.count}x geöffnet</span></div>`;
+        }).join('');
+      }
+
+      const labelMap = getFieldLabelMap();
+      const answers = sub.answers || {};
+      const grouped = {};
+      CHAPTERS.forEach(ch => { grouped[ch.id] = []; });
+
+      Object.keys(answers).forEach(k => {
+        const val = String(answers[k] || '').trim();
+        if (!val) return;
+        const grp = getChapterKeyGroup(k);
+        if (!grouped[grp]) grouped[grp] = [];
+        grouped[grp].push({ key: k, label: labelMap[k] || k, value: val === 'true' ? '✅ Erledigt / Gelesen' : val });
+      });
+
+      if (sub.fourCorners && Object.keys(sub.fourCorners).length > 0) {
+        Object.keys(sub.fourCorners).forEach(stId => {
+          grouped['ch13'].push({ key: `fc_${stId}`, label: `Vier-Ecken (${stId})`, value: sub.fourCorners[stId] });
+        });
+      }
+      if (sub.bingoState && Object.values(sub.bingoState).some(Boolean)) {
+        const checkedIdx = Object.keys(sub.bingoState).filter(i => sub.bingoState[i]).map(i => `#${Number(i) + 1}`).join(', ');
+        grouped['ch13'].push({ key: 'bingo_checked', label: 'Grundgesetz-Bingo abgehakt', value: checkedIdx });
+      }
+
+      const answersDiv = document.getElementById("detailStudentAnswers");
+      answersDiv.innerHTML = CHAPTERS.map(ch => {
+        const items = grouped[ch.id] || [];
+        const savedGrade = sub.scores?.[ch.id] || {};
+        const ptsVal = savedGrade.points !== undefined && savedGrade.points !== '' ? savedGrade.points : '';
+        const maxVal = savedGrade.maxPoints !== undefined && savedGrade.maxPoints !== '' ? savedGrade.maxPoints : 10;
+        const cmtVal = savedGrade.comment || '';
+
+        return `
+          <div class="p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2 dark:border-slate-800">
+              <div class="font-bold text-xs text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+                <span>${ch.icon}</span>
+                <span>${ch.num === '0' ? ch.title : ch.title}</span>
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-normal">${items.length} Einträge</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <label class="font-semibold text-slate-500">Punkte:</label>
+                <input type="number" id="grade_pts_${ch.id}" min="0" max="100" step="0.5" placeholder="—" value="${escapeHTML(ptsVal)}" oninput="recalcDetailTotalScore()" class="w-16 px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono font-bold text-center">
+                <span class="text-slate-400">/</span>
+                <input type="number" id="grade_max_${ch.id}" min="1" max="100" step="0.5" value="${escapeHTML(maxVal)}" oninput="recalcDetailTotalScore()" class="w-14 px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-center">
+                <input type="text" id="grade_cmt_${ch.id}" placeholder="Kapitel-Feedback..." value="${escapeHTML(cmtVal)}" class="w-36 sm:w-48 px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              </div>
+            </div>
+            ${items.length === 0
+              ? `<p class="text-[11px] italic text-slate-400">Noch keine Antworten in diesem Kapitel.</p>`
+              : `<div class="space-y-1.5">${items.map(it => `
+                  <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+                    <span class="font-semibold text-[11px] text-slate-500 dark:text-slate-400 block">${escapeHTML(it.label)}</span>
+                    <p class="whitespace-pre-line text-xs text-slate-800 dark:text-slate-200 mt-0.5">${escapeHTML(it.value)}</p>
+                  </div>
+                `).join('')}</div>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      recalcDetailTotalScore();
+      viewer.classList.remove("hidden");
+      viewer.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function saveStudentGrading() {
+      if (!activeGradingDocId) return;
+      const sub = submissionsMap[activeGradingDocId];
+      if (!sub) return;
+
+      const scores = {};
+      let totalScore = 0;
+      let maxTotalScore = 0;
+      const now = new Date().toISOString();
+
+      CHAPTERS.forEach(ch => {
+        const ptsRaw = document.getElementById(`grade_pts_${ch.id}`)?.value;
+        const maxRaw = document.getElementById(`grade_max_${ch.id}`)?.value;
+        const cmtRaw = (document.getElementById(`grade_cmt_${ch.id}`)?.value || '').trim();
+        const hasPts = ptsRaw !== undefined && ptsRaw !== '';
+        if (hasPts || cmtRaw) {
+          const pts = hasPts ? Math.max(0, parseFloat(ptsRaw)) : '';
+          const maxPts = maxRaw !== undefined && maxRaw !== '' ? Math.max(1, parseFloat(maxRaw)) : 10;
+          scores[ch.id] = { points: pts, maxPoints: maxPts, comment: cmtRaw, gradedAt: now };
+          if (typeof pts === 'number' && !isNaN(pts)) {
+            totalScore += pts;
+            maxTotalScore += maxPts;
+          }
+        }
+      });
+
+      totalScore = Math.round(totalScore * 10) / 10;
+      maxTotalScore = Math.round(maxTotalScore * 10) / 10;
+      const teacherComment = (document.getElementById("detailTeacherComment")?.value || '').trim();
+
+      if (currentUser && db) {
+        try {
+          await setDoc(doc(db, 'submissions', activeGradingDocId), {
+            scores,
+            totalScore,
+            maxTotalScore,
+            teacherComment,
+            lastUpdated: sub.lastUpdated || now
+          }, { merge: true });
+          submissionsMap[activeGradingDocId] = { ...sub, scores, totalScore, maxTotalScore, teacherComment };
+          renderTeacherStudentTable();
+          recalcDetailTotalScore();
+          showToast(`✅ Bewertung (${totalScore} / ${maxTotalScore} Pkt.) gespeichert!`, "success");
+        } catch (e) {
+          console.error("Save grade error:", e);
+          showToast("Fehler beim Speichern der Bewertung.", "warning");
+        }
+      }
+    }
+
+    function exportTeacherCSV() {
+      const rows = getFilteredTeacherSubmissions();
+      if (rows.length === 0) { showToast("Keine Daten zum Exportieren.", "warning"); return; }
+
+      const headers = ["Nachname", "Vorname", "Klasse", "Schuljahr", "Kürzel", "Fortschritt (%)", "Punkte", "Max. Punkte", "Hilfen", "Lehrkraft-Kommentar", "Zuletzt aktiv"];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csvLines = [
+        headers.map(esc).join(';'),
+        ...rows.map(s => [
+          s.lastName || '',
+          s.firstName || '',
+          s.schoolClass || '',
+          s.year || '',
+          s.studentCode || '',
+          s.progressPercent || 0,
+          s.totalScore ?? '',
+          s.maxTotalScore ?? '',
+          s.scaffoldingUsage ? Object.keys(s.scaffoldingUsage).length : 0,
+          s.teacherComment || '',
+          s.lastUpdated ? new Date(s.lastUpdated).toLocaleString('de-DE') : ''
+        ].map(esc).join(';'))
+      ];
+
+      const blob = new Blob(["\uFEFF" + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Grundgesetzmappe_Uebersicht_${activeTeacherClassTab}_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("📥 CSV-Übersicht heruntergeladen!", "success");
+    }
+
+    function closeStudentDetails() {
+      activeGradingDocId = null;
+      document.getElementById("studentDetailViewer")?.classList.add("hidden");
+    }
+
+    function promptDeleteStudent(docId) {
+      const sub = submissionsMap[docId] || Object.values(submissionsMap).find(s => s.docId === docId);
+      const sName = sub ? `${sub.studentName} (${sub.schoolClass})` : docId;
+      pendingDeleteDocId = docId;
+      document.getElementById("confirmDeleteText").innerHTML = `Möchtest du <strong>${escapeHTML(sName)}</strong> wirklich löschen?`;
+      openModal("confirmDeleteModal");
+    }
+
+    async function executeStudentDelete() {
+      if (!pendingDeleteDocId) return;
+      const targetId = pendingDeleteDocId;
+      closeModal("confirmDeleteModal");
+      delete submissionsMap[targetId];
+      renderTeacherStudentTable();
+      closeStudentDetails();
+
+      if (currentUser && db) {
+        try {
+          const docRef = doc(db, 'submissions', targetId);
+          await deleteDoc(docRef);
+          showToast("Schüler gelöscht. 🗑️", "success");
+        } catch (e) { showToast("Fehler beim Löschen.", "warning"); }
+      }
+      pendingDeleteDocId = null;
+    }
+
+    function openModal(id) { document.getElementById(id)?.classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id)?.classList.add("hidden"); }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    window.initApp = initApp;
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+    window.setActiveChapter = setActiveChapter;
+    window.handleFieldChange = handleFieldChange;
+    window.trackScaffolding = trackScaffolding;
+    window.setFourCornerOpt = setFourCornerOpt;
+    window.saveUserData = saveUserData;
+    window.changeFontSize = changeFontSize;
+    window.toggleDarkMode = toggleDarkMode;
+    window.prepareAndPrint = prepareAndPrint;
+    window.openUnlockModal = openUnlockModal;
+    window.submitUnlockCode = submitUnlockCode;
+    window.openStudentLoginModal = openStudentLoginModal;
+    window.switchLoginTab = switchLoginTab;
+    window.updateRegPreviewCode = updateRegPreviewCode;
+    window.submitStudentCodeLogin = submitStudentCodeLogin;
+    window.submitStudentRegistration = submitStudentRegistration;
+    window.logoutStudent = logoutStudent;
+    window.copyStudentCode = copyStudentCode;
+    window.copyTextToClipboard = copyTextToClipboard;
+    window.exportWorkbookJSON = exportWorkbookJSON;
+    window.importWorkbookJSON = importWorkbookJSON;
+    window.resetWorkbook = resetWorkbook;
+    window.verifyTeacherPin = verifyTeacherPin;
+    window.logoutTeacher = logoutTeacher;
+    window.toggleSolutions = toggleSolutions;
+    window.setGlobalUnlockLevel = setGlobalUnlockLevel;
+    window.setTeacherClassFilter = setTeacherClassFilter;
+    window.renderTeacherStudentTable = renderTeacherStudentTable;
+    window.viewStudentDetails = viewStudentDetails;
+    window.recalcDetailTotalScore = recalcDetailTotalScore;
+    window.saveStudentGrading = saveStudentGrading;
+    window.exportTeacherCSV = exportTeacherCSV;
+    window.closeStudentDetails = closeStudentDetails;
+    window.promptDeleteStudent = promptDeleteStudent;
+    window.executeStudentDelete = executeStudentDelete;
+    window.toggleBingoItem = toggleBingoItem;
+    window.toggleSidebar = toggleSidebar;
+
+    window.onload = () => { initApp(); };
+  </script>
+</body>
+</html>
