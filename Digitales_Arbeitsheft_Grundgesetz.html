@@ -149,21 +149,21 @@
           <span id="sidebarStudentScoreValue" class="font-mono font-extrabold text-emerald-700 dark:text-emerald-300">0 / 0</span>
         </div>
         
-        <div class="space-y-1.5 pt-1">
+        <div class="space-y-1.5 pt-1" id="sidebarProfileFields">
           <div class="grid grid-cols-2 gap-1.5">
-            <input type="text" id="inputStudentFirstName" placeholder="Vorname..." class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" onchange="saveUserData()">
-            <input type="text" id="inputStudentLastName" placeholder="Nachname..." class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500" onchange="saveUserData()">
+            <input type="text" id="inputStudentFirstName" placeholder="Vorname..." class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60 disabled:cursor-not-allowed" onchange="saveUserData()" disabled>
+            <input type="text" id="inputStudentLastName" placeholder="Nachname..." class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60 disabled:cursor-not-allowed" onchange="saveUserData()" disabled>
           </div>
 
           <div class="grid grid-cols-2 gap-1.5">
-            <select id="selectStudentClass" class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none font-medium" onchange="saveUserData()">
+            <select id="selectStudentClass" class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none font-medium disabled:opacity-60 disabled:cursor-not-allowed" onchange="saveUserData()" disabled>
               <option value="">-- Klasse --</option>
               <option value="8a">Klasse 8a</option>
               <option value="8b">Klasse 8b</option>
               <option value="8c">Klasse 8c</option>
             </select>
 
-            <select id="selectSchoolYear" class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none font-medium" onchange="saveUserData()">
+            <select id="selectSchoolYear" class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none font-medium disabled:opacity-60 disabled:cursor-not-allowed" onchange="saveUserData()" disabled>
               <option value="2026/2027">2026/2027</option>
               <option value="2027/2028">2027/2028</option>
               <option value="2028/2029">2028/2029</option>
@@ -225,8 +225,8 @@
 
       <!-- Tab 1: Existing Code Login -->
       <div id="panelLoginExisting" class="space-y-3">
-        <p class="text-xs text-slate-600 dark:text-slate-400">Gib dein 4-stelliges Kürzel ein (z. B. <code class="font-mono font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">LMUE</code> für Lukas Müller), um nahtlos weiterzuarbeiten:</p>
-        <input type="text" id="inputStudentLoginCode" placeholder="KÜRZEL (Z. B. LMUE)" class="w-full text-center tracking-widest uppercase font-mono font-bold text-lg px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" onkeydown="if(event.key==='Enter') submitStudentCodeLogin()">
+        <p class="text-xs text-slate-600 dark:text-slate-400">Gib dein persönliches Kürzel ein (z. B. <code class="font-mono font-bold bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">LMUE-47</code>), um nahtlos weiterzuarbeiten:</p>
+        <input type="text" id="inputStudentLoginCode" placeholder="KÜRZEL (Z. B. LMUE-47)" class="w-full text-center tracking-widest uppercase font-mono font-bold text-lg px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" onkeydown="if(event.key==='Enter') submitStudentCodeLogin()">
         <button type="button" id="btnSubmitLoginCode" onclick="submitStudentCodeLogin()" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors touch-target">Stand laden &amp; Weiterarbeiten ✨</button>
       </div>
 
@@ -762,6 +762,18 @@
       return code.length >= 2 ? code : ((cleanFirst + cleanLast).slice(0, 4).toUpperCase() || 'SCHUELER');
     }
 
+    function generateProtectedStudentCode(firstName, lastName, existingCodes = []) {
+      const base = generateStudentCode(firstName, lastName);
+      if (!base) return '';
+      const taken = new Set(existingCodes.map(c => String(c || '').trim().toUpperCase()));
+      for (let attempt = 0; attempt < 90; attempt++) {
+        const num = Math.floor(10 + Math.random() * 90);
+        const candidate = `${base}-${num}`;
+        if (!taken.has(candidate)) return candidate;
+      }
+      return `${base}-${Date.now().toString().slice(-3)}`;
+    }
+
     function setCloudSyncBadge(state, text) {
       const el = document.getElementById("cloudSyncBadge");
       if (!el) return;
@@ -947,8 +959,12 @@
       cloudSaveTimeout = setTimeout(writeNow, 700);
     }
 
+    let pendingRegSuffix = null;
+
     function openStudentLoginModal(defaultTab = 'login') {
+      if (!pendingRegSuffix) pendingRegSuffix = Math.floor(10 + Math.random() * 90);
       switchLoginTab(defaultTab);
+      updateRegPreviewCode();
       openModal('studentLoginModal');
       setTimeout(() => {
         if (defaultTab === 'register') document.getElementById("regFirstName")?.focus();
@@ -978,7 +994,9 @@
     function updateRegPreviewCode() {
       const f = document.getElementById("regFirstName")?.value || "";
       const l = document.getElementById("regLastName")?.value || "";
-      const preview = generateStudentCode(f, l);
+      const base = generateStudentCode(f, l);
+      if (!pendingRegSuffix) pendingRegSuffix = Math.floor(10 + Math.random() * 90);
+      const preview = base ? `${base}-${pendingRegSuffix}` : "";
       const box = document.getElementById("regPreviewBox");
       const codeText = document.getElementById("regPreviewCodeText");
       if (box && codeText) {
@@ -1068,74 +1086,68 @@
       if (!fName || !lName) { showToast("Bitte Vor- und Nachnamen eingeben.", "warning"); return; }
       if (!sClass) { showToast("Bitte deine Klasse auswählen.", "warning"); return; }
 
-      let baseCode = generateStudentCode(fName, lName);
+      const baseCode = generateStudentCode(fName, lName);
       if (!baseCode || baseCode.length < 2) { showToast("Bitte gültigen Namen eingeben.", "warning"); return; }
 
       if (btn) { btn.disabled = true; btn.innerText = "Lege Kürzel an..."; }
       try {
         await initCloudAndAuth();
-        let finalCode = baseCode;
-        let existingDoc = null;
+        if (!pendingRegSuffix) pendingRegSuffix = Math.floor(10 + Math.random() * 90);
+        const existingCodes = Object.keys(submissionsMap || {});
+        let finalCode = `${baseCode}-${pendingRegSuffix}`;
 
         if (db && currentUser) {
-          let suffix = 1;
-          while (suffix < 50) {
-            const candidate = suffix === 1 ? baseCode : `${baseCode}${suffix}`;
+          const tried = new Set();
+          let foundFree = false;
+          for (let attempt = 0; attempt < 90; attempt++) {
+            const candidate = attempt === 0
+              ? finalCode
+              : generateProtectedStudentCode(fName, lName, [...existingCodes, ...tried]);
+            if (tried.has(candidate)) continue;
+            tried.add(candidate);
             const snap = await getDoc(doc(db, 'submissions', candidate));
             if (!snap.exists()) {
               finalCode = candidate;
+              foundFree = true;
               break;
             }
-            const d = snap.data();
-            const samePerson = (d.firstName || '').trim().toLowerCase() === fName.toLowerCase()
-              && (d.lastName || '').trim().toLowerCase() === lName.toLowerCase()
-              && (d.schoolClass || '').trim().toLowerCase() === sClass.toLowerCase();
-            if (samePerson) {
-              existingDoc = d;
-              finalCode = candidate;
-              break;
-            }
-            suffix += 1;
+          }
+          if (!foundFree) {
+            finalCode = `${baseCode}-${Date.now().toString().slice(-3)}`;
           }
         }
 
-        if (existingDoc) {
-          applyLoadedStudentRecord(existingDoc, finalCode);
-          closeModal('studentLoginModal');
-          showToast(`👋 Du bist bereits registriert! Stand für ${finalCode} wurde geladen.`, "success");
-        } else {
-          const now = new Date().toISOString();
-          appState.studentData = {
-            docId: finalCode,
-            studentCode: finalCode,
-            firstName: fName,
-            lastName: lName,
-            schoolClass: sClass,
-            year: sYear,
-            target: "",
-            createdAt: now,
-            lastUpdated: now
-          };
-          appState.scores = {};
-          appState.totalScore = 0;
-          appState.maxTotalScore = 0;
-          appState.teacherComment = "";
-          document.getElementById("inputStudentFirstName").value = fName;
-          document.getElementById("inputStudentLastName").value = lName;
-          document.getElementById("selectStudentClass").value = sClass;
-          document.getElementById("selectSchoolYear").value = sYear;
-          updateHeaderStudent();
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
-          await syncStateToCloud(true);
-          subscribeOwnStudentDoc();
-          closeModal('studentLoginModal');
-          document.getElementById("regFirstName").value = "";
-          document.getElementById("regLastName").value = "";
-          document.getElementById("regSchoolClass").value = "";
-          document.getElementById("regPreviewBox")?.classList.add("hidden");
-          const suffixNote = finalCode !== baseCode ? ` (${baseCode} war schon vergeben)` : '';
-          showToast(`🎉 Kürzel ${finalCode} erstellt${suffixNote}! Bitte gut merken.`, "success");
-        }
+        const now = new Date().toISOString();
+        appState.studentData = {
+          docId: finalCode,
+          studentCode: finalCode,
+          firstName: fName,
+          lastName: lName,
+          schoolClass: sClass,
+          year: sYear,
+          target: "",
+          createdAt: now,
+          lastUpdated: now
+        };
+        appState.scores = {};
+        appState.totalScore = 0;
+        appState.maxTotalScore = 0;
+        appState.teacherComment = "";
+        document.getElementById("inputStudentFirstName").value = fName;
+        document.getElementById("inputStudentLastName").value = lName;
+        document.getElementById("selectStudentClass").value = sClass;
+        document.getElementById("selectSchoolYear").value = sYear;
+        updateHeaderStudent();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+        await syncStateToCloud(true);
+        subscribeOwnStudentDoc();
+        closeModal('studentLoginModal');
+        document.getElementById("regFirstName").value = "";
+        document.getElementById("regLastName").value = "";
+        document.getElementById("regSchoolClass").value = "";
+        document.getElementById("regPreviewBox")?.classList.add("hidden");
+        pendingRegSuffix = null;
+        showToast(`🎉 Geschütztes Kürzel ${finalCode} erstellt! Bitte gut merken.`, "success");
       } catch (err) {
         console.error("Registration error:", err);
         showToast("Fehler beim Anlegen des Kürzels.", "warning");
@@ -1258,22 +1270,20 @@
     }
 
     function saveUserData() {
+      if (!appState.studentData?.studentCode) {
+        openStudentLoginModal('register');
+        return;
+      }
       const fName = document.getElementById("inputStudentFirstName").value.trim();
       const lName = document.getElementById("inputStudentLastName").value.trim();
       const sClass = document.getElementById("selectStudentClass").value.trim();
       const sYear = document.getElementById("selectSchoolYear").value || "2026/2027";
+      if (!fName && !lName) return;
       appState.studentData.firstName = fName;
       appState.studentData.lastName = lName;
       appState.studentData.schoolClass = sClass;
       appState.studentData.year = sYear;
-
-      if ((fName || lName) && !appState.studentData.studentCode) {
-        const gen = generateStudentCode(fName, lName);
-        if (gen) appState.studentData.studentCode = gen;
-      }
-      if (appState.studentData.studentCode) {
-        appState.studentData.docId = appState.studentData.studentCode;
-      }
+      appState.studentData.docId = appState.studentData.studentCode;
       updateHeaderStudent();
       saveState();
       subscribeOwnStudentDoc();
@@ -1296,6 +1306,11 @@
       const code = (appState.studentData?.studentCode || '').trim();
       const fullName = `${fName} ${lName}`.trim();
       const isLoggedIn = Boolean(code && fullName);
+
+      ["inputStudentFirstName", "inputStudentLastName", "selectStudentClass", "selectSchoolYear"].forEach(id => {
+        const field = document.getElementById(id);
+        if (field) field.disabled = !isLoggedIn;
+      });
 
       if (codeEl) codeEl.innerText = code || 'Nicht angemeldet';
       btnCopy?.classList.toggle("hidden", !code);
