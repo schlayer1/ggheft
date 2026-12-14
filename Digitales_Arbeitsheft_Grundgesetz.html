@@ -81,6 +81,12 @@
           <span class="hidden lg:inline">Abmelden</span>
         </button>
 
+        <a href="https://www.gesetze-im-internet.de/gg/" target="_blank" rel="noopener noreferrer" class="px-2 py-1.5 text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 rounded-lg flex items-center gap-1 border border-emerald-200 dark:border-emerald-800 touch-target" title="Grundgesetz (amtliche Onlinefassung im neuen Tab öffnen)">
+          <span>📜</span>
+          <span class="hidden sm:inline">Grundgesetz</span>
+          <span class="text-[10px] opacity-75">↗</span>
+        </a>
+
         <button onclick="openUnlockModal()" class="hidden sm:flex px-2 py-1.5 text-xs font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 rounded-lg items-center gap-1 border border-indigo-200 dark:border-indigo-800 touch-target">
           <span>🔓</span>
           <span class="hidden xl:inline">Kapitel-Code</span>
@@ -184,9 +190,9 @@
 
       <nav class="flex-1 overflow-y-auto p-3 space-y-1" id="navLinksContainer"></nav>
 
-      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between shrink-0">
-        <span>12 Einheiten • Klasse 8</span>
-        <button onclick="openModal('glossarModal')" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">GG-Reader 📖</button>
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2 shrink-0">
+        <a href="https://www.gesetze-im-internet.de/gg/" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 hover:underline font-semibold flex items-center gap-1">📜 GG Online ↗</a>
+        <button onclick="openModal('glossarModal')" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">GG-Karte 📖</button>
       </div>
     </aside>
 
@@ -304,7 +310,11 @@
         <button onclick="closeModal('glossarModal')" class="text-slate-400 hover:text-slate-600 text-xl font-bold p-1 touch-target">&times;</button>
       </div>
       <div class="flex-1 overflow-y-auto space-y-3 text-xs pr-2" id="glossarList"></div>
-      <div class="border-t pt-3 dark:border-slate-800 text-right">
+      <div class="border-t pt-3 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <a href="https://www.gesetze-im-internet.de/gg/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+          <span>📜 Vollständiges Grundgesetz (Onlinefassung)</span>
+          <span>↗</span>
+        </a>
         <button onclick="closeModal('glossarModal')" class="px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-medium">Verstanden</button>
       </div>
     </div>
@@ -1661,8 +1671,14 @@
           ${renderStudentGradeBanner(lesson.id)}
 
           ${lesson.articleRef ? `
-            <div class="p-3 bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 rounded-r-xl text-xs sm:text-sm italic text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">
-              ${escapeHTML(lesson.articleRef)}
+            <div class="p-3 bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 rounded-r-xl text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed space-y-2">
+              <div class="italic whitespace-pre-line">${escapeHTML(lesson.articleRef)}</div>
+              <div class="no-print">
+                <a href="https://www.gesetze-im-internet.de/gg/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] not-italic font-semibold text-amber-800 dark:text-amber-300 hover:underline">
+                  <span>📜 Vollständigen Artikel im Grundgesetz nachlesen</span>
+                  <span>↗</span>
+                </a>
+              </div>
             </div>
           ` : ''}
 
