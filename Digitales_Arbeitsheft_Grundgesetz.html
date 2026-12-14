@@ -310,21 +310,6 @@
     </div>
   </div>
 
-  <!-- Modal: Confirm Delete Student -->
-  <div id="confirmDeleteModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4 hidden">
-    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-rose-200 dark:border-rose-900 space-y-4">
-      <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400">
-        <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-950 flex items-center justify-center text-xl shrink-0">⚠️</div>
-        <h3 class="font-bold text-base text-slate-900 dark:text-white">Schülerarbeit löschen?</h3>
-      </div>
-      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" id="confirmDeleteText">Möchtest du diese Schülerarbeit wirklich unwiderruflich aus der Datenbank löschen?</p>
-      <div class="pt-2 flex justify-end gap-2 border-t dark:border-slate-800">
-        <button onclick="closeModal('confirmDeleteModal')" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold">Abbrechen</button>
-        <button onclick="executeStudentDelete()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-md">Unwiderruflich löschen</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Modal: Teacher PIN & Live-Dashboard -->
   <div id="teacherModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-2xl border border-amber-200 dark:border-amber-900/50 space-y-5">
@@ -430,7 +415,22 @@
     </div>
   </div>
 
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Modal: Confirm Delete Student -->
+  <div id="confirmDeleteModal" style="z-index: 60;" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-rose-200 dark:border-rose-900 space-y-4">
+      <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+        <div class="w-10 h-10 rounded-full bg-rose-100 dark:bg-rose-950 flex items-center justify-center text-xl shrink-0">⚠️</div>
+        <h3 class="font-bold text-base text-slate-900 dark:text-white">Schülerarbeit löschen?</h3>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed" id="confirmDeleteText">Möchtest du diese Schülerarbeit wirklich unwiderruflich aus der Datenbank löschen?</p>
+      <div class="pt-2 flex justify-end gap-2 border-t dark:border-slate-800">
+        <button onclick="closeModal('confirmDeleteModal')" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold">Abbrechen</button>
+        <button onclick="executeStudentDelete()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-md">Unwiderruflich löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" style="z-index: 70;" class="fixed bottom-4 right-4 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ==================== CORE SCRIPT & DATA MODEL ==================== -->
   <script type="module">
@@ -869,11 +869,6 @@
           const data = snap.data();
           if (typeof data.globalUnlockIndex === 'number') {
             appState.globalUnlockIndex = data.globalUnlockIndex;
-            for (let i = 0; i <= data.globalUnlockIndex; i++) {
-              if (CHAPTERS[i] && !appState.unlockedChapters.includes(CHAPTERS[i].id)) {
-                appState.unlockedChapters.push(CHAPTERS[i].id);
-              }
-            }
             renderSidebar();
             renderTeacherRemoteButtons();
           }
@@ -2062,15 +2057,19 @@
     async function setGlobalUnlockLevel(index) {
       appState.globalUnlockIndex = index;
       renderTeacherRemoteButtons();
-      if (currentUser && db) {
-        try {
-          const configDocRef = doc(db, 'settings', 'classConfig');
-          await setDoc(configDocRef, { globalUnlockIndex: index, updatedAt: new Date().toISOString() }, { merge: true });
-          showToast(`Freigabe auf Kapitel ${index} gesetzt! 📡`, "success");
-        } catch (e) {
-          console.error(e);
-          showToast("Fehler beim Speichern der Kapitel-Freigabe.", "warning");
-        }
+      renderSidebar();
+      await initCloudAndAuth();
+      if (!currentUser || !db) {
+        showToast("Keine Cloud-Verbindung. Bitte die Live-URL (ggheft.vercel.app) verwenden.", "warning");
+        return;
+      }
+      try {
+        const configDocRef = doc(db, 'settings', 'classConfig');
+        await setDoc(configDocRef, { globalUnlockIndex: index, updatedAt: new Date().toISOString() }, { merge: true });
+        showToast(`Freigabe auf Kapitel ${index} gesetzt! 📡`, "success");
+      } catch (e) {
+        console.error("Chapter unlock error:", e);
+        showToast(`Fehler beim Speichern der Kapitel-Freigabe (${e?.code || e?.message || 'Verbindungsfehler'}).`, "warning");
       }
     }
 
